@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin — Notes that think in the margins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1116; --ink-2:#3A404B; --ink-3:#6B7280;
+  --paper:#F6F5F1; --card:#FFFFFF; --line:#E3E1DA; --line-2:#D3D0C7;
+  --accent:#FF4B2B; --accent-soft:#FFE4DD;
+  --blue:#2E5BFF; --hl:#FFF1A8;
+  --mono:'Geist Mono',ui-monospace,monospace;
+  --sans:'Geist',system-ui,sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --rule:96px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* page-wide margin rule + faint ruled lines */
+.page{position:relative;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(14,17,22,.045) 31px 32px);}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:var(--rule);width:1px;background:var(--accent);opacity:.55;z-index:0}
+.wrap{max-width:1440px;margin:0 auto;padding:0 64px 0 calc(var(--rule) + 56px);position:relative;z-index:1}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.02em}
+.logo-mark{width:28px;height:28px;border-radius:7px;background:var(--ink);position:relative}
+.logo-mark::before{content:"";position:absolute;left:8px;top:5px;bottom:5px;width:2px;background:var(--accent);border-radius:1px}
+.logo-mark::after{content:"";position:absolute;left:13px;right:6px;top:9px;height:2px;background:#fff;box-shadow:0 4px 0 #fff,0 8px 0 rgba(255,255,255,.5)}
+.nav-links{display:flex;gap:36px;font-size:14.5px;color:var(--ink-2)}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{display:flex;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:500;font-size:15px;border-radius:10px;padding:12px 20px;transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer;border:0}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 6px 16px -6px rgba(14,17,22,.5)}
+.btn-dark:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 10px 22px -8px rgba(14,17,22,.55)}
+.btn-ghost{color:var(--ink);background:transparent;border:1px solid var(--line-2)}
+.btn-ghost:hover{background:#fff}
+.btn-sm{padding:9px 16px;font-size:14px}
+.login{font-size:14.5px;color:var(--ink-2)}
+
+/* margin annotations */
+.note-tag{position:absolute;left:calc(-1 * var(--rule) - 56px + 14px);width:calc(var(--rule) - 22px);font-family:var(--mono);font-size:11px;line-height:1.35;color:var(--accent);text-align:right;letter-spacing:.02em}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.08fr;gap:72px;align-items:center;padding:72px 0 112px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--ink-2);background:#fff;border:1px solid var(--line);padding:6px 12px 6px 6px;border-radius:999px;margin-bottom:28px}
+.eyebrow b{font-weight:500;background:var(--ink);color:#fff;padding:2px 8px;border-radius:999px}
+h1{font-size:76px;line-height:1;letter-spacing:-.045em;font-weight:600}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;left:-2px;right:-4px;bottom:6px;height:14px;background:var(--accent);opacity:.18;z-index:-1;border-radius:2px}
+.lede{font-size:19px;color:var(--ink-2);max-width:500px;margin:28px 0 36px;line-height:1.55}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:flex;align-items:center;gap:14px;margin-top:44px;font-size:14px;color:var(--ink-3)}
+.avatars{display:flex}
+.avatars span{width:30px;height:30px;border-radius:50%;border:2px solid var(--paper);margin-left:-8px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff}
+.avatars span:first-child{margin-left:0}
+.proof strong{color:var(--ink);font-weight:600}
+
+/* app mockup */
+.mock{position:relative}
+.window{background:var(--card);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 1px 0 #fff inset,0 40px 80px -30px rgba(14,17,22,.28),0 12px 24px -12px rgba(14,17,22,.12);overflow:hidden}
+.titlebar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:#FBFAF7}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line-2);display:block}
+.crumb{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-left:12px}
+.crumb b{color:var(--ink);font-weight:500}
+.sync{margin-left:auto;font-family:var(--mono);font-size:11px;color:#1F9D55;display:flex;align-items:center;gap:6px}
+.sync::before{content:"";width:6px;height:6px;border-radius:50%;background:#1F9D55}
+.app{display:grid;grid-template-columns:176px 1fr 168px;min-height:440px}
+.side{border-right:1px solid var(--line);padding:16px 12px;font-size:13px;background:#FBFAF7}
+.side h6{font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:4px 8px 8px}
+.side li{list-style:none;display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;color:var(--ink-2)}
+.side li.on{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.side li i{width:8px;height:8px;border-radius:2px;display:block;flex:none}
+.side ul+h6{margin-top:18px}
+.doc{padding:24px 26px;position:relative;border-right:1px dashed var(--accent)}
+.doc .meta{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-bottom:8px}
+.doc h3{font-size:22px;letter-spacing:-.02em;font-weight:600;margin-bottom:14px}
+.doc p{font-size:13.5px;color:var(--ink-2);line-height:1.7;margin-bottom:12px}
+.hl{background:var(--hl);padding:1px 2px;border-radius:2px;color:var(--ink)}
+.link{color:var(--blue);border-bottom:1px solid rgba(46,91,255,.35)}
+.eq{font-family:var(--mono);font-size:12.5px;background:#F4F3EE;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:4px 0 14px;color:var(--ink)}
+.todo{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink-2);margin-top:6px}
+.todo span{width:14px;height:14px;border:1.5px solid var(--line-2);border-radius:4px;flex:none}
+.todo.done span{background:var(--ink);border-color:var(--ink)}
+.todo.done{text-decoration:line-through;color:var(--ink-3)}
+.gutter{padding:24px 14px;background:#FFFCFB;display:flex;flex-direction:column;gap:12px}
+.gutter h6{font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.mnote{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11.5px;line-height:1.45;color:var(--ink-2);position:relative}
+.mnote::before{content:"";position:absolute;left:-15px;top:14px;width:14px;height:1px;background:var(--accent)}
+.mnote b{display:block;font-family:var(--mono);font-weight:500;font-size:10px;color:var(--ink);margin-bottom:4px;letter-spacing:.02em}
+.mnote.ai{background:var(--ink);color:#C9CDD4;border-color:var(--ink)}
+.mnote.ai b{color:#fff}
+.mnote .chip{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:10px;background:var(--accent);color:#fff;padding:2px 6px;border-radius:4px}
+
+.float{position:absolute;background:#fff;border:1px solid var(--line-2);border-radius:12px;box-shadow:0 20px 40px -18px rgba(14,17,22,.3);padding:12px 14px;font-size:12.5px}
+.float.f1{left:-44px;bottom:-34px;display:flex;align-items:center;gap:12px}
+.ring{width:38px;height:38px;border-radius:50%;background:conic-gradient(var(--accent) 0 78%,var(--line) 78% 100%);display:grid;place-items:center}
+.ring::after{content:"";width:28px;height:28px;border-radius:50%;background:#fff}
+.float small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+.float.f2{right:-28px;top:-26px;font-family:var(--mono);font-size:11.5px;display:flex;gap:6px;align-items:center}
+.kbd{border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:#FBFAF7}
+
+/* logos strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.5)}
+.strip .wrap{display:flex;align-items:center;gap:48px;height:88px}
+.strip p{font-family:var(--mono);font-size:12px;color:var(--ink-3);white-space:nowrap}
+.unis{display:flex;gap:44px;flex:1;justify-content:space-between;font-weight:600;color:#9A9DA3;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.unis span:nth-child(odd){font-family:var(--serif);font-weight:400;font-size:21px}
+
+/* features */
+.features{padding:128px 0 136px;position:relative}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:end;margin-bottom:64px}
+.kicker{font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-bottom:18px;letter-spacing:.04em}
+h2{font-size:54px;line-height:1.04;letter-spacing:-.04em;font-weight:600}
+h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.015em}
+.sec-head p{font-size:18px;color:var(--ink-2);max-width:480px;line-height:1.6}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.feat:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.feat .num{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);display:flex;justify-content:space-between;margin-bottom:22px}
+.feat .num span:last-child{color:var(--accent)}
+.feat h3{font-size:22px;letter-spacing:-.025em;font-weight:600;margin-bottom:8px}
+.feat p{font-size:15px;color:var(--ink-2);line-height:1.6;max-width:44ch}
+.span-4{grid-column:span 4}.span-3{grid-column:span 3}.span-2{grid-column:span 2}
+.feat.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.feat.dark p{color:#A7ACB5}.feat.dark .num{color:#7B818C}
+
+.viz{margin-top:28px}
+/* viz: capture */
+.cap{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:stretch}
+.cap .src{border:1px solid var(--line);border-radius:12px;padding:14px;background:#FBFAF7;font-size:12.5px;color:var(--ink-2)}
+.cap .src .lbl{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-bottom:10px;display:flex;justify-content:space-between}
+.wave{display:flex;align-items:center;gap:3px;height:34px;margin-bottom:10px}
+.wave i{display:block;width:3px;border-radius:2px;background:var(--ink)}
+.cap .out{border:1px solid var(--accent);border-radius:12px;padding:14px;background:#FFFCFB;font-size:12.5px}
+.cap .out li{list-style:none;padding-left:14px;position:relative;color:var(--ink-2);margin-bottom:6px}
+.cap .out li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:1.5px;background:var(--accent)}
+/* viz: graph */
+.graph{height:150px;position:relative}
+.graph svg{width:100%;height:100%}
+/* viz: flashcards */
+.cards{position:relative;height:150px}
+.fc{position:absolute;left:0;right:0;border-radius:12px;padding:16px;font-size:14px}
+.fc:nth-child(1){top:24px;transform:rotate(-3deg) scale(.94);background:#232832;height:110px}
+.fc:nth-child(2){top:12px;transform:rotate(2deg) scale(.97);background:#2B313C;height:110px}
+.fc:nth-child(3){top:0;background:#fff;color:var(--ink);height:120px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.fc small{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);display:block;margin-bottom:8px}
+.fc .row{display:flex;gap:6px;margin-top:14px}
+.fc .row span{font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:5px;background:#F1F0EB}
+.fc .row span.g{background:#DDF3E6;color:#16794A}
+/* viz: offline / sync */
+.devices{display:flex;gap:10px;align-items:flex-end}
+.dev{border:1.5px solid var(--line-2);border-radius:8px;background:#FBFAF7;position:relative}
+.dev::after{content:"";position:absolute;inset:8px;border-radius:3px;background:repeating-linear-gradient(to bottom,var(--line) 0 2px,transparent 2px 8px)}
+.dev.l{width:120px;height:78px}.dev.t{width:70px;height:92px}.dev.p{width:40px;height:72px;border-radius:9px}
+/* viz: pdf */
+.pdf{display:flex;gap:12px}
+.pg{flex:1;height:120px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px;position:relative}
+.pg i{display:block;height:5px;border-radius:3px;background:var(--line);margin-bottom:7px}
+.pg i.h{background:var(--hl);height:8px}
+.pg .pin{position:absolute;right:-8px;top:30px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:10px;padding:3px 7px;border-radius:5px}
+/* viz: exam */
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px}
+.bars div{flex:1;border-radius:6px 6px 2px 2px;background:var(--line)}
+.bars div.a{background:var(--accent)}
+.bars-l{display:flex;gap:8px;margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+.bars-l span{flex:1;text-align:center}
+
+/* closing CTA */
+.cta-band{margin-top:96px;background:var(--ink);color:#fff;border-radius:24px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:32px;position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;left:56px;top:0;bottom:0;width:1px;background:var(--accent);opacity:.7}
+.cta-band::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(255,255,255,.05) 31px 32px);pointer-events:none}
+.cta-band > *{position:relative;z-index:1}
+.cta-band h2{font-size:44px;padding-left:32px}
+.cta-band .btn-light{background:#fff;color:var(--ink)}
+.cta-band .btn-light:hover{transform:translateY(-1px)}
+.cta-band small{display:block;font-family:var(--mono);font-size:11.5px;color:#8A909A;margin-top:12px;text-align:right}
+
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;height:72px;align-items:center;font-family:var(--mono);font-size:12px}
+
+/* responsive */
+@media (max-width:1180px){
+  h1{font-size:62px}
+  .hero{grid-template-columns:1fr;gap:64px}
+  .lede{max-width:600px}
+  .app{grid-template-columns:160px 1fr 160px}
+  .sec-head{grid-template-columns:1fr;gap:24px}
+  .span-4,.span-3{grid-column:span 6}.span-2{grid-column:span 3}
+}
+@media (max-width:860px){
+  :root{--rule:28px}
+  .wrap{padding:0 22px 0 calc(var(--rule) + 20px)}
+  .note-tag{display:none}
+  .nav-links,.login{display:none}
+  nav{height:68px}
+  .hero{padding:40px 0 80px;gap:56px}
+  h1{font-size:46px;letter-spacing:-.04em}
+  h1 em{white-space:normal}
+  h1 em::after{bottom:3px;height:10px}
+  .lede{font-size:17px;margin:22px 0 28px}
+  .hero-cta .btn{flex:1;justify-content:center}
+  .proof{margin-top:32px;font-size:13px}
+  .app{grid-template-columns:1fr;min-height:0}
+  .side{display:none}
+  .doc{border-right:0;border-bottom:1px dashed var(--accent);padding:20px}
+  .gutter{flex-direction:row;overflow-x:auto;padding:16px}
+  .gutter h6{display:none}
+  .mnote{min-width:200px}
+  .mnote::before{display:none}
+  .float.f1{left:12px;bottom:-30px}
+  .float.f2{display:none}
+  .strip .wrap{flex-direction:column;align-items:flex-start;gap:14px;height:auto;padding-top:22px;padding-bottom:22px}
+  .unis{flex-wrap:wrap;gap:12px 28px;justify-content:flex-start;font-size:15px}
+  .unis span:nth-child(odd){font-size:18px}
+  .features{padding:88px 0 96px}
+  h2{font-size:38px}
+  .sec-head{margin-bottom:40px}
+  .sec-head p{font-size:16px}
+  .bento{gap:14px}
+  .span-4,.span-3,.span-2{grid-column:span 6}
+  .feat{padding:22px}
+  .cap{grid-template-columns:1fr}
+  .cta-band{flex-direction:column;align-items:flex-start;padding:36px 28px;margin-top:64px}
+  .cta-band::before{left:24px}
+  .cta-band h2{font-size:32px;padding-left:16px}
+  .cta-band small{text-align:left}
+  footer .wrap{flex-direction:column;justify-content:center;gap:6px;height:auto;padding-top:20px;padding-bottom:20px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="wrap">
+    <nav>
+      <a href="#" class="logo" aria-label="Margin home"><span class="logo-mark"></span>Margin</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#">For classes</a>
+        <a href="#">Pricing</a>
+        <a href="#">Changelog</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#" class="login">Log in</a>
+        <a href="#" class="btn btn-dark btn-sm">Get Margin free</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div class="note-tag" style="top:96px">v2.4<br>now with<br>lecture capture</div>
+      <div>
+        <span class="eyebrow"><b>New</b> Record a lecture, get structured notes</span>
+        <h1>Notes that think in <em>the margins.</em></h1>
+        <p class="lede">Margin is the notebook built for how students actually study. Capture lectures, annotate PDFs, and let your notes link themselves into flashcards and exam prep — automatically.</p>
+        <div class="hero-cta">
+          <a href="#" class="btn btn-dark">Start taking notes
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#features" class="btn btn-ghost">See how it works</a>
+        </div>
+        <div class="proof">
+          <div class="avatars">
+            <span style="background:#2E5BFF">AK</span><span style="background:#FF4B2B">JM</span><span style="background:#0E1116">SR</span><span style="background:#1F9D55">LT</span>
+          </div>
+          <div><strong>120,000+ students</strong> · free with a .edu email</div>
+        </div>
+      </div>
+
+      <div class="mock" aria-hidden="true">
+        <div class="float f2"><span class="kbd">⌘</span><span class="kbd">K</span> Ask your notes</div>
+        <div class="window">
+          <div class="titlebar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="crumb">BIO 201 / <b>Week 6 — Cellular Respiration</b></div>
+            <div class="sync">synced</div>
+          </div>
+          <div class="app">
+            <aside class="side">
+              <h6>Courses</h6>
+              <ul>
+                <li class="on"><i style="background:#1F9D55"></i>BIO 201</li>
+                <li><i style="background:#2E5BFF"></i>CS 161</li>
+                <li><i style="background:#FF4B2B"></i>ECON 101</li>
+                <li><i style="background:#B58A00"></i>HIST 240</li>
+              </ul>
+              <h6>Study</h6>
+              <ul>
+                <li>Flashcards <span style="margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--accent)">24</span></li>
+                <li>Exam plan</li>
+                <li>Graph view</li>
+              </ul>
+            </aside>
+            <div class="doc">
+              <div class="meta">LECTURE · OCT 14 · 52 MIN TRANSCRIBED</div>
+              <h3>Cellular Respiration</h3>
+              <p>Glucose is broken down in three stages: <span class="hl">glycolysis, the Krebs cycle, and the electron transport chain</span>. Most ATP is produced in the <span class="link">mitochondria</span>.</p>
+              <div class="eq">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ~36 ATP</div>
+              <p>Glycolysis happens in the cytoplasm and doesn't need oxygen — see <span class="link">Fermentation</span>.</p>
+              <div class="todo done"><span></span>Review lecture slides 12–18</div>
+              <div class="todo"><span></span>Problem set 4 due Friday</div>
+            </div>
+            <div class="gutter">
+              <h6>Margin</h6>
+              <div class="mnote ai"><b>✦ AUTO-SUMMARY</b>3 stages, 36 ATP net. Oxygen is the final electron acceptor.<span class="chip">+4 flashcards</span></div>
+              <div class="mnote"><b>LINKED · CHEM 110</b>Redox reactions — Week 3 notes</div>
+              <div class="mnote"><b>PROF SAID</b>“This will be on the midterm.” — 34:12</div>
+            </div>
+          </div>
+        </div>
+        <div class="float f1">
+          <div class="ring"></div>
+          <div><strong>Midterm readiness 78%</strong><small>12 days · 18 cards due today</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="wrap">
+        <p>// used in classrooms at</p>
+        <div class="unis">
+          <span>Northfield</span><span>STATE TECH</span><span>Ashbury College</span><span>Kepler Univ.</span><span>Lakemont</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap features" id="features">
+      <div class="note-tag" style="top:136px">02 /<br>features</div>
+      <div class="sec-head">
+        <div>
+          <div class="kicker">// FEATURES</div>
+          <h2>Everything a semester throws at you, <em>in one notebook.</em></h2>
+        </div>
+        <p>Margin keeps the page clean and puts the smart stuff on the side — summaries, links, and study tools that appear right where you need them, never in your way.</p>
+      </div>
+
+      <div class="bento">
+        <article class="feat span-4">
+          <div class="num"><span>01</span><span>Lecture capture</span></div>
+          <h3>Hit record. Get notes, not a transcript.</h3>
+          <p>Margin listens alongside you and turns a 50-minute lecture into headings, key terms and timestamps you can tap to replay.</p>
+          <div class="viz cap" aria-hidden="true">
+            <div class="src">
+              <div class="lbl"><span>● REC 34:12</span><span>CS 161</span></div>
+              <div class="wave" id="wave"></div>
+              “…so the runtime of merge sort is n log n in every case, which is why…”
+            </div>
+            <div class="out">
+              <div style="font-weight:600;margin-bottom:8px">Merge Sort</div>
+              <ul>
+                <li>Divide &amp; conquer, splits in halves</li>
+                <li>O(n log n) — best, avg, worst</li>
+                <li>Needs O(n) extra space</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="feat dark span-2">
+          <div class="num"><span>02</span><span>Flashcards</span></div>
+          <h3>Cards that write themselves</h3>
+          <p>Highlight anything and Margin drafts a card. Spaced repetition handles the rest.</p>
+          <div class="viz cards" aria-hidden="true">
+            <div class="fc"></div><div class="fc"></div>
+            <div class="fc"><small>BIO 201 · CARD 7/24</small><strong>What is the final electron acceptor?</strong>
+              <div class="row"><span>Again</span><span>Hard</span><span class="g">Good</span></div></div>
+          </div>
+        </article>
+
+        <article class="feat span-2">
+          <div class="num"><span>03</span><span>Linked notes</span></div>
+          <h3>Ideas connect across courses</h3>
+          <p>Margin spots when a concept shows up in two classes and links them for you.</p>
+          <div class="viz graph" aria-hidden="true">
+            <svg viewBox="0 0 280 150" fill="none">
+              <g stroke="#D3D0C7" stroke-width="1.2">
+                <line x1="140" y1="75" x2="50" y2="35"/><line x1="140" y1="75" x2="60" y2="120"/>
+                <line x1="140" y1="75" x2="230" y2="40"/><line x1="140" y1="75" x2="220" y2="118"/>
+                <line x1="50" y1="35" x2="60" y2="120"/><line x1="230" y1="40" x2="270" y2="85"/>
+              </g>
+              <line x1="140" y1="75" x2="220" y2="118" stroke="#FF4B2B" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <circle cx="140" cy="75" r="10" fill="#0E1116"/>
+              <circle cx="50" cy="35" r="6" fill="#fff" stroke="#0E1116" stroke-width="1.5"/>
+              <circle cx="60" cy="120" r="6" fill="#fff" stroke="#0E1116" stroke-width="1.5"/>
+              <circle cx="230" cy="40" r="6" fill="#fff" stroke="#0E1116" stroke-width="1.5"/>
+              <circle cx="270" cy="85" r="4" fill="#D3D0C7"/>
+              <circle cx="220" cy="118" r="8" fill="#FF4B2B"/>
+              <text x="152" y="70" font-family="Geist Mono" font-size="9" fill="#0E1116">Entropy</text>
+              <text x="166" y="140" font-family="Geist Mono" font-size="9" fill="#FF4B2B">CHEM 110 ↔ PHYS 202</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="feat span-2">
+          <div class="num"><span>04</span><span>PDF annotation</span></div>
+          <h3>Mark up readings and slides</h3>
+          <p>Drop in a PDF, highlight, and every annotation becomes a searchable note.</p>
+          <div class="viz pdf" aria-hidden="true">
+            <div class="pg"><i style="width:60%;height:7px;background:var(--ink-3)"></i><i></i><i class="h"></i><i style="width:80%"></i><i></i><i style="width:70%"></i></div>
+            <div class="pg"><i></i><i style="width:85%"></i><i></i><i class="h" style="width:70%"></i><i></i><i style="width:50%"></i><span class="pin">✎ 3</span></div>
+          </div>
+        </article>
+
+        <article class="feat span-2">
+          <div class="num"><span>05</span><span>Exam planner</span></div>
+          <h3>Know exactly what to study</h3>
+          <p>Margin maps your syllabus to your notes and builds a day-by-day review plan.</p>
+          <div class="viz" aria-hidden="true">
+            <div class="bars"><div style="height:34%"></div><div style="height:52%"></div><div style="height:46%"></div><div style="height:70%"></div><div class="a" style="height:92%"></div><div style="height:40%"></div><div style="height:24%"></div></div>
+            <div class="bars-l"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+          </div>
+        </article>
+
+        <article class="feat span-3">
+          <div class="num"><span>06</span><span>Everywhere</span></div>
+          <h3>Laptop, tablet, phone — even offline</h3>
+          <p>Write with a stylus in the lecture hall, review on the bus. Margin syncs in real time and works without Wi-Fi.</p>
+          <div class="viz devices" aria-hidden="true"><div class="dev l"></div><div class="dev t"></div><div class="dev p"></div></div>
+        </article>
+
+        <article class="feat span-3">
+          <div class="num"><span>07</span><span>Study groups</span></div>
+          <h3>Share a notebook with your lab partners</h3>
+          <p>Live cursors, comments in the margin, and one shared set of flashcards before the final. Private by default — always.</p>
+          <div class="viz" aria-hidden="true" style="display:flex;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px">
+            <span style="padding:6px 10px;border-radius:8px;background:#E8EEFF;color:#2E5BFF">● Ana is editing</span>
+            <span style="padding:6px 10px;border-radius:8px;background:var(--accent-soft);color:#C2361C">● Jordan commented</span>
+            <span style="padding:6px 10px;border-radius:8px;background:#F1F0EB;color:var(--ink-2)">3 members · CS 161</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="cta-band">
+        <h2>Your best semester <em>starts in the margin.</em></h2>
+        <div>
+          <a href="#" class="btn btn-light">Get Margin — it's free
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <small>macOS · Windows · iPad · iOS · Android · Web</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><span>© 2026 Margin Labs</span><span>Made for students, by former students.</span></div>
+  </footer>
+</div>
+<script>
+  (function(){var w=document.getElementById('wave');if(!w)return;for(var i=0;i<46;i++){var b=document.createElement('i');b.style.height=(6+Math.abs(Math.sin(i*.7)*Math.cos(i*.23))*28)+'px';if(i>34)b.style.opacity=.25;w.appendChild(b);}})();
+</script>
+</body>
+</html>

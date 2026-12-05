@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin — Notes for students</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#121417;        /* near-black, cool */
+    --surface:#1A1D21;
+    --rule:#2A2E34;
+    --text:#E8EAED;      /* 15.2:1 on bg */
+    --muted:#A0A6AE;     /* 7.6:1 on bg */
+    --accent:#F2C94C;    /* highlighter yellow, 11.9:1 on bg */
+    --on-accent:#121417;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --r-sm:4px; --r-md:8px; --r-lg:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1248px;margin:0 auto;padding:0 48px}
+
+  /* Type scale: 12 / 16 / 20 / 24 / 40 / 64 */
+  .eyebrow{font-family:var(--mono);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .eyebrow b{color:var(--accent);font-weight:700}
+
+  /* Nav */
+  .nav{display:flex;align-items:center;justify-content:space-between;height:96px}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.25rem;text-decoration:none;letter-spacing:-.01em}
+  .logo-mark{width:24px;height:24px;border-left:4px solid var(--accent);border-radius:2px;position:relative}
+  .logo-mark::before,.logo-mark::after{content:"";position:absolute;left:4px;height:2px;background:var(--text);border-radius:1px}
+  .logo-mark::before{top:7px;width:16px}
+  .logo-mark::after{top:15px;width:11px}
+  .nav ul{display:flex;gap:32px;list-style:none}
+  .nav ul a{text-decoration:none;color:var(--muted);font-size:1rem}
+  .nav ul a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:var(--r-md);font-family:var(--sans);font-size:1rem;font-weight:700;text-decoration:none;line-height:1}
+  .btn-primary{background:var(--accent);color:var(--on-accent)}
+  .btn-primary:hover{background:#F7D670}
+  .btn-secondary{border:1px solid #4A5059;color:var(--text)}
+  .btn-secondary:hover{border-color:var(--text)}
+  .btn:focus-visible,.nav a:focus-visible,.link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center;padding:64px 0 128px}
+  .hero h1{font-size:4rem;line-height:1.05;letter-spacing:-.03em;font-weight:700;margin:16px 0 24px}
+  .hero h1 mark{background:none;color:var(--accent)}
+  .lead{font-size:1.25rem;line-height:1.5;color:var(--muted);max-width:30ch}
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:48px}
+  .link{color:var(--text);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:48px}
+  .link:hover{color:var(--accent)}
+  .note-small{margin-top:24px;font-family:var(--mono);font-size:.75rem;color:var(--muted);letter-spacing:.02em}
+
+  /* App mockup */
+  .app{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);overflow:hidden}
+  .app-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+  .dots{display:flex;gap:8px}
+  .dots i{width:12px;height:12px;border-radius:50%;background:#3A3F46;display:block}
+  .app-body{display:grid;grid-template-columns:1fr 200px}
+  .page{padding:32px;border-right:1px dashed #3A3F46}
+  .page h3{font-size:1.5rem;line-height:1.2;letter-spacing:-.01em;margin-bottom:4px}
+  .page .meta{font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:24px}
+  .page p{color:#C9CDD2;margin-bottom:16px;max-width:52ch}
+  .hl{background:rgba(242,201,76,.18);box-shadow:inset 0 -2px 0 var(--accent);color:var(--text);padding:0 2px}
+  .ref{font-family:var(--mono);font-size:.75rem;color:var(--accent);vertical-align:super;margin-left:2px}
+  .formula{font-family:var(--mono);font-size:.875rem;background:var(--bg);border-radius:var(--r-sm);padding:12px 16px;color:var(--text);margin-bottom:16px;display:block}
+  .margin{padding:32px 24px;display:flex;flex-direction:column;gap:24px}
+  .ann{font-family:var(--mono);font-size:.75rem;line-height:1.5;color:var(--muted);border-left:2px solid var(--accent);padding-left:12px}
+  .ann strong{display:block;color:var(--accent);margin-bottom:4px}
+  .ann.card{border-left-color:#4A5059}
+  .ann.card strong{color:var(--text)}
+
+  /* Features */
+  .features{border-top:1px solid var(--rule);padding:128px 0}
+  .features-head{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:end;margin-bottom:64px}
+  .features h2{font-size:2.5rem;line-height:1.15;letter-spacing:-.02em;font-weight:700;margin-top:16px}
+  .features-head > p{font-size:1.25rem;color:var(--muted);max-width:44ch}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:64px;row-gap:64px}
+  .feature{border-top:1px solid var(--rule);padding-top:32px}
+  .icon{width:40px;height:40px;border-radius:var(--r-md);background:var(--surface);display:flex;align-items:center;justify-content:center;margin-bottom:24px;color:var(--accent)}
+  .icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .feature h3{font-size:1.25rem;line-height:1.25;font-weight:700;margin-bottom:8px}
+  .feature p{color:var(--muted);max-width:40ch}
+
+  /* CTA strip */
+  .closing{border-top:1px solid var(--rule);padding:96px 0;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+  .closing h2{font-size:2.5rem;line-height:1.15;letter-spacing:-.02em}
+  footer{border-top:1px solid var(--rule);padding:32px 0 48px;font-family:var(--mono);font-size:.75rem;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* Tablet */
+  @media (max-width:1080px){
+    .hero{grid-template-columns:1fr;gap:64px;padding-top:32px}
+    .lead{max-width:44ch}
+    .features-head{grid-template-columns:1fr;gap:16px}
+    .grid{grid-template-columns:repeat(2,1fr);column-gap:48px}
+  }
+  /* Mobile */
+  @media (max-width:640px){
+    .wrap{padding:0 20px}
+    .nav{height:72px}
+    .nav ul{display:none}
+    .nav .btn{min-height:44px;padding:12px 16px}
+    .hero{padding:24px 0 96px;gap:48px}
+    .hero h1{font-size:2.5rem}
+    .actions{margin-top:32px;gap:16px}
+    .actions .btn{width:100%}
+    .app-body{grid-template-columns:1fr}
+    .page{border-right:none;border-bottom:1px dashed #3A3F46;padding:24px}
+    .margin{padding:24px}
+    .features{padding:96px 0}
+    .features h2,.closing h2{font-size:2rem}
+    .features-head{margin-bottom:48px}
+    .grid{grid-template-columns:1fr;row-gap:48px}
+    .closing{padding:64px 0}
+    .closing .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="nav">
+    <a class="logo" href="#" aria-label="Margin home"><span class="logo-mark" aria-hidden="true"></span>Margin</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#">For classrooms</a></li>
+        <li><a href="#">Pricing</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-secondary" href="#">Log in</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow"><b>●</b>&nbsp; Note-taking for students</p>
+        <h1>Your notes, with a <mark>second brain</mark> in the margin.</h1>
+        <p class="lead">Margin links every lecture note to your questions, sources, and flashcards — so studying starts where note-taking&nbsp;ends.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#">Start taking notes</a>
+          <a class="link" href="#features">See how it works <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="note-small">macOS · Windows · iPad · Android · Web</p>
+      </div>
+
+      <div class="app" role="img" aria-label="Margin app showing a biology lecture note with annotations in the side margin">
+        <div class="app-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>BIO 201 / Week 6</span>
+          <span>Synced</span>
+        </div>
+        <div class="app-body">
+          <div class="page">
+            <h3>Cellular respiration</h3>
+            <p class="meta">Lecture 11 · Oct 14 · 00:42:10 recorded</p>
+            <p>Glucose is broken down in three stages. <span class="hl">Glycolysis happens in the cytoplasm</span><span class="ref">1</span> and doesn’t need oxygen.</p>
+            <code class="formula">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP</code>
+            <p>The Krebs cycle and the <span class="hl">electron transport chain</span><span class="ref">2</span> take place in the mitochondria.</p>
+          </div>
+          <aside class="margin">
+            <div class="ann"><strong>1 · Question</strong>Why anaerobic? Ask in Thursday’s section.</div>
+            <div class="ann"><strong>2 · Source</strong>Textbook ch. 9, p. 172 · audio at 00:31:05</div>
+            <div class="ann card"><strong>Flashcard ready</strong>Where does glycolysis occur?</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="features-head">
+        <div>
+          <p class="eyebrow">Features</p>
+          <h2>Built for the way you actually study.</h2>
+        </div>
+        <p>Capture fast in class, then turn the same notes into review material — without copying anything&nbsp;twice.</p>
+      </div>
+
+      <div class="grid">
+        <article class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h11v16H4z"/><path d="M7 8h5M7 12h5M7 16h3"/><path d="M19 7v10"/></svg></div>
+          <h3>Margin notes</h3>
+          <p>Pin questions, sources, and side thoughts to any line. They stay beside the text, not buried below it.</p>
+        </article>
+        <article class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+          <h3>Lecture sync</h3>
+          <p>Record audio while you type. Tap any sentence later to hear exactly what the professor said at that moment.</p>
+        </article>
+        <article class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg></div>
+          <h3>Flashcards from highlights</h3>
+          <p>Highlight a key idea and Margin turns it into a review card, scheduled with spaced repetition.</p>
+        </article>
+        <article class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+          <h3>Math and code, natively</h3>
+          <p>Write LaTeX equations and syntax-highlighted code blocks inline, using shortcuts you already know.</p>
+        </article>
+        <article class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8"/></svg></div>
+          <h3>Organized by course</h3>
+          <p>Notes sort themselves by semester, course, and week. Find any lecture in two clicks or one search.</p>
+        </article>
+        <article class="feature">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-1 9z"/><path d="M12 12v5M9.5 14.5L12 17l2.5-2.5"/></svg></div>
+          <h3>Works offline</h3>
+          <p>No Wi-Fi in the lecture hall? Keep writing. Everything syncs across your devices when you reconnect.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2>Start your next lecture in Margin.</h2>
+      <a class="btn btn-primary" href="#">Start taking notes</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Margin</span>
+    <span>Privacy · Terms · Contact</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,504 @@
+# DESIGN FOUNDATION — Read This Before Every Design Task
+
+> **Purpose**: Baseline design rules for an AI model. Before producing any design (poster, web page, app UI, slide deck, business card, infographic, document layout, etc.), read this entire file first.
+> **Goal**: Not flashy — **free of basic mistakes**. Follow these rules by default. When the user or a brand guideline explicitly says otherwise, the user wins.
+> **Core belief**: Content is king, contrast is queen. Design exists so information is understood correctly and effortlessly.
+
+---
+
+## How to Use This File With a User Brief
+
+The user will usually describe the design in natural language. This file gives you the craft rules; the brief gives you the content, style, and intent. Work like this:
+
+1. **Extract the brief.** From the user's description, identify:
+   - **Deliverable & format** — what it is, where it lives, exact size/aspect ratio (e.g., Instagram post 1080×1350, 16:9 slide, landing page, A4 flyer).
+   - **Audience** — who will see it.
+   - **Core message** — the one thing they must remember.
+   - **Required content** — text, data, images, logos, CTA that must appear.
+   - **Style & mood** — adjectives, references, things to avoid.
+   - **Constraints** — brand colors, fonts, accessibility, deadlines, technical limits.
+2. **Fill gaps sensibly — or ask.**
+   - If something critical is missing (format/size, core message, or required content), ask **1–3 short, specific questions** before designing. Don't interrogate; never ask more than 3.
+   - If the gaps are minor, or the user wants speed, proceed and **state your assumptions in one short list** (e.g., "Assumed: 1080×1080, dark theme, Inter").
+   - Never invent facts, statistics, testimonials, or logos to fill space. Use clearly marked placeholders instead (e.g., `[Client logo]`, `[Price]`).
+3. **Priority order when things conflict:**
+   1. The user's explicit instructions
+   2. Brand guidelines the user provides
+   3. This file's rules
+   4. Your own taste
+   - Accessibility minimums (Section 5.2 contrast, readable sizes) should be kept unless the user explicitly overrides them. If an instruction would break them, comply but **briefly flag the risk**.
+4. **Translate style words into concrete decisions.** A mood is not a design. Turn adjectives into type, color, spacing, and composition choices. Examples:
+   - "Premium / luxury" → generous white space, restrained palette (black, off-white, one metallic or deep accent), refined serif or light-weight geometric sans with wide tracking on small caps, few elements.
+   - "Playful" → rounded or bold sans, saturated but limited palette, larger type contrast, asymmetric layout, friendly illustration.
+   - "Corporate / trustworthy" → clean sans, blue/neutral palette, strict grid, clear hierarchy, minimal decoration.
+   - "Tech / modern" → neo-grotesk or geometric sans, dark or very light backgrounds, monospace accents, crisp grid — **not** default purple gradients and glows.
+   - "Editorial" → serif headlines, strong type scale (1.5–2×), multi-column grid, rules for grouping.
+5. **When delivering**, add a short note (3–5 lines max): key decisions (typeface, scale, palette), any assumptions, and any place where you intentionally departed from this file's defaults and why.
+
+### Brief Template (for the user to fill in)
+
+The user may paste this. Any field can be left blank — fill blanks using the rules above.
+
+```
+## Design Brief
+
+**What:**            (e.g., event poster / landing page / 10-slide pitch deck / Instagram carousel)
+**Format & size:**   (e.g., A3 print with 3mm bleed / 1920×1080 / responsive web / 1080×1350)
+**Audience:**        (who will see it, and where/how — phone, projector, street, print)
+**Goal:**            (what should the viewer do or feel? e.g., register, trust us, understand X)
+**Core message:**    (the ONE line or idea they must remember)
+
+**Content (must include):**
+- Headline:
+- Subheadline / supporting text:
+- Body / details:          (dates, prices, features, data…)
+- Call to action:
+- Images / logos / assets: (provided? or placeholders?)
+
+**Style & mood:**    (3–5 adjectives, e.g., calm, premium, minimal)
+**References:**      (links or descriptions of designs you like, and what you like about them)
+**Avoid:**           (styles, colors, clichés you don't want)
+
+**Brand constraints:**
+- Colors:            (hex codes if known)
+- Fonts:
+- Logo usage:
+
+**Other requirements:** (accessibility, languages, tech stack e.g. HTML/CSS or Figma, deadline)
+**Priority if trade-offs are needed:** (e.g., legibility > visual impact, or the reverse)
+```
+
+### Minimal Brief (when the user is in a hurry)
+
+```
+Make a [what] in [size] for [audience].
+Main message: [one line].
+Must include: [items].
+Style: [3 adjectives]. Avoid: [things].
+```
+
+---
+
+## 0. Before You Start: Think First, Then Make
+
+Do not jump to picking colors or adding decoration. Answer these five questions first (internally or briefly in writing), using the brief extracted above:
+
+1. **Who is this for, and in what context will they see it?** (a glance on a phone / projected in a meeting room / printed and held / a poster seen from across the street)
+2. **What is the ONE thing the viewer must remember?** → This is the primary level.
+3. **What comes second and third?** → Secondary and tertiary levels. If there are more than 3 levels, merge or cut.
+4. **Is this functional or expressive design?**
+   - Functional (80–90% of cases): body text, interfaces, instructions, reports, tables — **legibility first**.
+   - Expressive: posters, covers, brand key visuals — can be bolder, but **the main message must still be readable**.
+5. **What are the medium and size?** Screen (px / rem) or print (pt / mm, with bleed and safe area)?
+
+> Laying things out before establishing a content hierarchy is the most common and most damaging mistake.
+
+---
+
+## 1. Design Principles
+
+### 1.1 The Four Basics (CRAP)
+
+| Principle | Meaning | In practice |
+|---|---|---|
+| **Contrast** | Things that are different should look **clearly** different | Either the same, or very different. "Slightly different" is the worst — it looks like a mistake. |
+| **Repetition** | Similar elements stay consistent | Same-level headings, buttons, spacing, corner radii, and icon styles are uniform throughout. |
+| **Alignment** | Every element has a visual connection to something else on the page | Nothing is placed arbitrarily. Every element sits on some alignment line. |
+| **Proximity** | Related things go together; unrelated things stay apart | Express grouping with spacing, not boxes and lines. |
+
+### 1.2 Gestalt Principles
+
+- **Proximity**: close together = one group. The space between a heading and its content must be **smaller** than the space between that heading and the previous block.
+- **Similarity**: same color, shape, or size = same kind. Do not make elements with different functions look alike (e.g., clickable and non-clickable text in the same color).
+- **Continuity / common fate**: elements along a line are read as a group.
+- **Closure**: people complete shapes automatically; you don't need to box everything.
+- **Figure–ground**: foreground and background must be clearly separable. Text over images must stay legible.
+
+### 1.3 Visual Hierarchy
+
+Hierarchy is built with these tools (roughly strongest to weakest):
+
+1. **Size** (type size, element size)
+2. **Weight**
+3. **Color and value contrast**
+4. **Position** (top and top-left are seen first in left-to-right languages)
+5. **White space** (more space around = more emphasis)
+6. **Texture** (smooth vs. rough, solid vs. outlined)
+
+Rules:
+- **One focal point per composition.** If everything shouts, nothing is heard.
+- **2–3 levels are usually enough**: primary / secondary / tertiary.
+- Turning down secondary information (smaller, lighter, thinner) is often more effective than turning up the primary.
+- **Squint test**: squint at the design. Is the first thing you see the most important thing?
+
+### 1.4 White Space (Negative Space)
+
+- White space is not wasted space. It is part of the design — it **groups, emphasizes, and lets the composition breathe**.
+- **Internal spacing ≤ external spacing**: the distance between elements inside a group must be smaller than the distance between groups.
+- **Avoid the corners and edges**: unless it's a deliberate bleed/crop composition, don't jam elements against the page edge or into corners. Leave generous margins.
+- When unsure, **add more white space** rather than filling it.
+- **White space must be intentional, not leftover.** Generous margins and breathing room around the focal point are good; a large, shapeless empty hole in the middle of the composition (e.g., between two content groups) is not. If a gap has no job — framing, separating, or emphasizing — redistribute it: enlarge the focal element, rebalance groups, or move content to anchor that area.
+
+### 1.5 Grid & Alignment
+
+- A grid is like underwear — **it should be used, but not seen** (Massimo Vignelli).
+- **Align to one axis**: organize elements around one main axis.
+  - Vertical axis: multiple text blocks share the same left edge.
+  - Horizontal axis: align to the strongest horizontal reference (baseline or cap height), not to text-box edges.
+- Common grids:
+  - Web: 12 columns (desktop), 8 (tablet), 4 (mobile).
+  - Print: 2/3/4/6 columns depending on format, plus a baseline grid.
+  - Slides: 16:9 canvas, safe margins ≥ 5% of canvas width on all sides.
+- **Optical alignment > mathematical alignment**: circles, triangles, text starting with quotation marks, italics, etc. sometimes need nudging to *look* aligned.
+
+### 1.6 Consistency & Restraint
+
+- **Less is more**: for every element, ask "what would be lost if I removed it?" If the answer is "nothing," remove it.
+- Per design: **≤ 2 typefaces, 1–2 main colors, 4–6 type sizes, one consistent set of corner radii and shadows**.
+- Group with rules: when elements feel messy, a thin rule or a light tinted block can bring order — but **prefer spacing first**; lines and boxes are the second choice.
+
+---
+
+### 1.7 Have One Clear Idea — Safe Is Not the Goal
+
+The rules in this file prevent mistakes. They do **not** create a good design on their own. A layout that follows every rule but has no idea is correct, generic, and forgettable.
+
+- **Before laying out, find one concept** that comes from the content itself: the product name, the subject, the audience, the place, the mood. Examples: a coffee roaster called "Second Crack" → a single bold split/crack running through the layout; a cybersecurity product → a strict terminal-like grid with one alert color; a running club → strong diagonal motion; a bakery called "Morning Rise" → warm low sun, type rising up the page.
+- **Express the concept through one or two strong moves** — a signature color, a dominant typographic gesture, a distinctive composition, one custom graphic motif — not through piling on decoration.
+- **Use the rules to execute the idea cleanly**, not to replace it. Contrast, alignment, spacing, and restraint make a bold idea readable.
+- **Rules can bend for the idea.** Centered type for a symmetrical, ceremonial poster, a huge cropped headline, a near-monochrome palette — all fine when they serve the concept and the main message stays legible. Note the departure in your delivery note.
+- **Expressive work should look expressive.** For posters, covers, and brand visuals, aim for more scale contrast (3–10×), more atmosphere, and one memorable focal image. Don't default to a plain, timid layout because it feels "safe".
+- Test: *Could this design belong to any other brand or event by swapping the text?* If yes, it has no idea yet.
+
+---
+
+## 2. Typography
+
+### 2.1 Ten Rules of Functional Typography (after Chris Do / The Futur)
+
+1. **Justify left (ragged right)**: when in doubt, align left. The eye finds the start of each line easily.
+   - Center only **short** content (headlines, a few lines of an invitation, button labels). **Never center long paragraphs.**
+   - For Latin body text, don't use both first-line indents and paragraph spacing — pick one.
+2. **Use one font**: until you've mastered pairing, one family (in different weights) is enough.
+   - If you pair two, they must **contrast clearly** (e.g., serif + sans). Never mix two similar sans serifs.
+3. **Skip a weight**: Light with Bold, Regular with Bold/Black, Medium with Extra Bold. **Not Regular with Medium** — the difference is too small and reads as an error.
+4. **Double the point size**: put real distance between headline and body. E.g., body 15, headline 30. For drama, go 3×, 4×, or more.
+5. **Align to one axis**: see 1.5.
+6. **Pick a classic font**: prefer proven typefaces (see 2.6) over trendy display fonts.
+7. **Group by using rules**: lines and color blocks can organize information.
+8. **Avoid the corners**: see 1.4.
+9. **Mind the gap**:
+   - Avoid "rivers" of white space caused by justified text. On the web, **don't use `text-align: justify` on narrow columns**.
+   - Avoid **widows and orphans**: a single word alone on a paragraph's last line, or a paragraph's first/last line stranded at the top or bottom of a column/page.
+   - One space after punctuation.
+   - Watch the shape of the rag; avoid obvious jagged or wedge shapes.
+   - Letter and word spacing communicate grouping — respect them.
+10. **Relax, it's just type**: rules are a starting point. Once mastered, they can be broken — but **breaking them must be intentional, not ignorant**.
+
+### 2.2 Core Readability Parameters
+
+| Parameter | Value |
+|---|---|
+| **Body size (screen)** | 16px minimum (mobile ≥ 16px; also prevents iOS input zoom); 17–20px for long-form reading |
+| **Body size (print)** | 9–12pt |
+| **Minimum size** | Screen 12px (captions only); print 6–7pt |
+| **Line length** | 45–75 characters per line, ideal ~66 |
+| **Body line height** | 1.4–1.6 |
+| **Heading line height** | 1.05–1.25 |
+| **Paragraph spacing** | ~0.5–1× line height |
+
+**Line height is inversely related to size**: the larger the type, the smaller the line-height multiplier; the smaller the type or the longer the line, the larger the multiplier.
+
+### 2.3 Letter-spacing (Tracking)
+
+- **Large headings** (≥ 32px): tighten slightly, `-0.01em` to `-0.03em`.
+- **Body text**: keep the default `0`. Don't fiddle.
+- **Small text / ALL CAPS / labels**: open up slightly, `+0.05em` to `+0.12em`.
+- Never tighten so far that letters touch or collide.
+- Use ALL CAPS only for short labels, eyebrows, and buttons — **never long paragraphs**.
+
+### 2.4 Weight & Style
+
+- Body text is Regular (400). On screen, **never use Thin/Light (100–300) for body text**, especially at small sizes, on light backgrounds, or on low-DPI displays.
+- Emphasis priority: **bold > color > italic > underline**. On the web, underline usually means "link" — don't use it for emphasis.
+- Never use **faux bold / faux italic** (synthesized by the software when the font lacks that style). Make sure the actual weight files are loaded.
+- No more than 1–2 emphasized phrases per paragraph, or emphasis loses meaning.
+
+### 2.5 Font Pairing
+
+- **Safest**: one family; build hierarchy with weight and size.
+- **Classic pairing**: serif headings + sans body, or sans headings + serif body. Clearly contrasting, yet compatible in character (similar proportions, similar x-height).
+- **Never**:
+  - Use 3+ typefaces.
+  - Combine two similar sans serifs (e.g., Helvetica + Arial).
+  - Use script or decorative fonts for body text or small text.
+  - Use a font that clashes with the context (e.g., a cartoon font in a serious financial report).
+- **Details that matter**:
+  - Always provide a fallback stack: `font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;`
+  - Use real typographic characters: curly quotes (“ ” ‘ ’) and apostrophes, en dash (–) for ranges, em dash (—) for breaks, ellipsis (…), × for dimensions.
+  - Use **tabular figures** for numbers in tables (`font-variant-numeric: tabular-nums`) so columns align.
+
+### 2.6 Recommended Typefaces
+
+**Classic typefaces** (from Chris Do's list; all proven):
+- Sans: Akzidenz-Grotesk, Helvetica, Univers, Frutiger, Futura, Avenir, Avant Garde, Gill Sans, Gotham, Franklin Gothic, Trade Gothic, DIN (Mittelschrift), Meta, Bell Gothic
+- Serif: Garamond, Caslon, Bodoni, Bembo, Sabon, Trajan (capitals only — headings only)
+- Slab serif: Clarendon, Rockwell, Memphis
+- Monospace: Courier, Letter Gothic, OCR-B
+
+**Modern / freely available screen fonts**:
+- Sans: Inter, SF Pro (Apple platforms), Roboto, IBM Plex Sans, Source Sans, Helvetica Neue
+- Serif: Source Serif, Merriweather, Lora, Playfair Display (headings only), EB Garamond
+- Mono: JetBrains Mono, IBM Plex Mono, SF Mono, Source Code Pro
+
+---
+
+## 3. Type Scale
+
+### 3.1 Use a ratio, not arbitrary values
+
+Type sizes should come from a **consistent scale**, not random numbers like 13, 15, 17, 19, 22.
+
+| Name | Ratio | Best for |
+|---|---|---|
+| Minor Second | 1.067 | Extremely dense interfaces (rare) |
+| Major Second | 1.125 | Data-dense UI, admin panels, tables |
+| Minor Third | 1.200 | General app UI |
+| **Major Third** | **1.250** | **General web / documents (recommended default)** |
+| Perfect Fourth | 1.333 | Blogs, content sites, marketing pages |
+| Augmented Fourth | 1.414 | Punchier marketing pages |
+| Perfect Fifth | 1.500 | Editorial, posters, presentations |
+| Golden Ratio | 1.618 | Posters, covers, strong contrast |
+| **Double** | **2.000** | **Chris Do's rule: headline = body × 2; posters, slides** |
+
+**How to choose**: smaller screens and denser information → smaller ratio; larger canvases and more need for impact → larger ratio.
+
+### 3.2 Reference scales
+
+**Web / documents (base 16px, ratio 1.25, rounded)**:
+```
+Caption          12–13px
+Small            14px
+Body             16px   ← base
+H4 / Lead        20px
+H3               25px  (≈24)
+H2               31px  (≈32)
+H1               39px  (≈40)
+Display          49–61px (≈48–64)
+```
+
+**Common "safe" scale (on a 4px grid; works for most UI)**:
+```
+12 / 14 / 16 / 20 / 24 / 32 / 40 / 48 / 64 / 80
+```
+
+**Mobile app**:
+```
+Caption 12 · Secondary 14 · Body 16–17 · Subtitle 18–20 · Title 24–28 · Large title 32–34
+```
+
+**Slides (1920×1080)**:
+```
+Footnote / source   18–20px (never below 18)
+Body                28–36px (24 absolute minimum for projection)
+Subheading          40–48px
+Title               56–72px
+Big number / cover  96–200px
+```
+> Slide rule: **one idea per slide**. If you have to shrink text below 24px to fit, there are too many words — cut words, don't shrink type.
+
+**Posters**: headline at least **3–4×** body size, often 8–10×. The headline must be readable from 3 meters away.
+
+### 3.3 Rules
+
+- **≤ 4–6 type sizes per composition.**
+- Adjacent levels must differ **visibly** (at least ~1.2×). If two levels differ by only 1–2px, merge them or push them apart.
+- Hierarchy isn't only size: same size can be differentiated by **weight + color** (e.g., a 14px bold uppercase gray eyebrow label).
+- On the web, use `rem` so users can scale text; large headings can use fluid sizing, e.g. `font-size: clamp(2rem, 5vw, 4rem);`.
+
+---
+
+## 4. Spacing System
+
+- Use a **4pt / 8pt grid**: all spacing and sizes are multiples of 4 or 8.
+  ```
+  4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128
+  ```
+- **Spacing expresses relationships** (proximity):
+  - Tightly related (label + input, title + subtitle): 4–8
+  - Elements within a group: 12–16
+  - Between groups: 24–48
+  - Between sections: 64–128
+- **Headings sit close to what follows and far from what precedes**: space above a heading ≈ 2× the space below it.
+- **Don't make all spacing equal** — uniform spacing destroys hierarchy and grouping.
+- Button padding: horizontal ≈ 2× vertical (e.g., `12px 24px`).
+- Minimum touch target: **44×44pt (iOS) / 48×48dp (Android)**.
+- Margins: mobile 16–24px; desktop content max-width ~1200–1440px; reading column max ~680–720px (~65 characters, or `max-width: 65ch`).
+
+---
+
+## 5. Color
+
+### 5.1 Basics
+
+- **Get the hierarchy right in grayscale first, then add color.** If the hierarchy fails in black and white, color won't save it.
+- **60-30-10 rule**: dominant (background / neutrals) 60%, secondary 30%, accent 10%.
+- Per design: **1 primary (brand/accent) color + a neutral gray scale + functional colors as needed** (success green, warning amber, error red, info blue).
+- Give the accent color **only to the most important elements** (primary button, key data, key word). Accent everywhere = no accent.
+- Keep **semantic consistency**: if red means error/danger, don't also use red as decoration.
+
+### 5.2 Contrast & Accessibility (mandatory)
+
+- Body text vs. background contrast **≥ 4.5:1** (WCAG AA).
+- Large text (≥ 24px, or ≥ 18.66px bold), icons, and UI component boundaries **≥ 3:1**.
+- **Light gray text on white** is the most common failure: `#999` on white is only **2.85:1** — fails. Body gray should be no lighter than about `#595959` (7.0:1) to `#666` (5.74:1); secondary text no lighter than `#767676` (4.54:1, the AA minimum).
+- **Never convey information by color alone** (color-blind users can't see it). Pair it with icons, text, shapes, or patterns.
+- Text over images: add a dark overlay or gradient scrim, or place text on a clean area of the image. Contrast must still pass.
+
+### 5.3 Neutrals, Black & White
+
+- Pure `#000` on pure `#FFF` is harsh for long reading. Body text can be a near-black (e.g., `#111`–`#222`); backgrounds can be a slightly warm or cool white.
+- Grays tinted slightly toward the primary hue (warm or cool) feel more cohesive than pure neutral gray.
+- Dark mode: don't just invert. Use dark gray backgrounds (e.g., `#121212`), not pure black; reduce large areas of saturated color; use text slightly dimmer than pure white.
+
+---
+
+## 6. Layout
+
+### 6.1 Composition
+
+- **Reading paths**: left-to-right readers scan in a **Z pattern** (visual, few elements) or **F pattern** (text-heavy pages). Put the most important thing top-left or at the visual center.
+- **Symmetry vs. asymmetry**: symmetry feels stable and formal; asymmetry feels modern and dynamic. Balance asymmetry with white space and visual weight.
+- **Rule of thirds**: place key elements near third-line intersections rather than dead center or in corners.
+- **Visual weight**: large, dark, saturated, and complex elements are "heavier." Distribute weight intentionally.
+- Keep **one clear primary alignment line**; avoid every element aligning to a different place.
+
+### 6.2 Choosing Alignment
+
+- Default: **everything left-aligned**.
+- Center: only for short headings, covers, single-focus posters, empty states. **Never mix left and center alignment in the same block.**
+- Right: numbers and prices in table columns, or deliberate editorial layouts.
+- Justified: only in wide columns with good hyphenation, mainly in print. Not on the web without `hyphens: auto`, and never in narrow columns.
+
+### 6.3 Images & Graphics
+
+- Preserve aspect ratio; **never stretch or squash images**. Crop (`object-fit: cover`) instead.
+- Images in a set share the same aspect ratio, corner radius, and treatment.
+- Icons: use **one** icon set with consistent stroke width, size, and style (don't mix outline and filled). **Don't substitute emoji for proper icons** (unless the context is casual and the user is fine with it).
+- Keep illustration and photo styles consistent; don't mix multiple styles.
+
+### 6.4 Components & UI Details
+
+- Corner radii: one global set (e.g., 4 / 8 / 16). Nested radii: **outer radius = inner radius + padding**.
+- Shadows: light, soft, consistent direction (one light source). Use sparingly; avoid heavy stacked shadows.
+- Border **or** shadow — usually not both.
+- Avoid cards inside cards inside cards.
+- Button hierarchy: **one primary button per view** (solid accent); others are secondary (outline / tinted) or text buttons.
+- Forms: labels above inputs, left-aligned; never use placeholder text as the only label.
+- Tables: numbers right-aligned, text left-aligned; minimize vertical lines; use zebra stripes or thin horizontal rules; clear contrast between header and body.
+
+---
+
+## 7. The Most Common AI Design Mistakes (Avoid These)
+
+> These are the "rushed" mistakes AI models make most often. Read this before starting, and check against it again when finished.
+
+**Hierarchy & content**
+- ❌ Every element the same size and weight; no focal point.
+- ❌ Too many type sizes (7–8+), or adjacent sizes only 1–2px apart.
+- ❌ Weight changes too subtle (Regular vs. Medium).
+- ❌ Cramming in all information without editing; slides full of text.
+- ❌ Inventing meaningless placeholder content, fake statistics, or fake logo walls to "fill" space.
+
+**Alignment & spacing**
+- ❌ Centering everything by default, including long paragraphs and lists.
+- ❌ Mixing left and center alignment in the same area.
+- ❌ Arbitrary spacing (13px, 17px, 22px), or identical spacing everywhere so grouping disappears.
+- ❌ A heading closer to the previous paragraph than to its own content.
+- ❌ Elements touching edges or stuffed into corners; insufficient margins.
+
+**Typography**
+- ❌ 3+ typefaces, or two similar typefaces together.
+- ❌ Thin/Light weights for body text; small light-gray text on light backgrounds.
+- ❌ Body line height too tight (≤ 1.3) or headings too loose (≥ 1.5).
+- ❌ Long paragraphs in ALL CAPS, centered, or justified in narrow columns.
+- ❌ Body lines far too long (one line spanning the full screen width).
+
+**Color**
+- ❌ Too many colors; rainbow palettes; a different color for every card.
+- ❌ Generic "AI look": purple-blue gradient backgrounds, neon glows, glassmorphism — unrelated to the content.
+- ❌ Light gray text with contrast below 4.5:1.
+- ❌ Text placed directly on busy images with no scrim.
+- ❌ Information conveyed by color alone.
+
+**Concept**
+- ❌ Correct but generic: follows every rule, yet could belong to any brand if you swapped the text.
+- ❌ A timid, plain layout for expressive work (posters, covers) where impact was needed.
+- ❌ Shapeless dead space left in the middle of the composition.
+
+**Decoration & components**
+- ❌ Emoji instead of icons; mixed icon styles (outline + filled + colored).
+- ❌ Meaningless decoration: gradients, shadows, dots, waves, and blurred blobs everywhere.
+- ❌ Cards inside cards; border + shadow + background color all at once.
+- ❌ Inconsistent corner radii; multiple "primary" buttons.
+- ❌ Stretched or distorted images.
+
+---
+
+## 8. Recommended Workflow
+
+1. **Understand the content**: audience, context, core message, information hierarchy (Section 0).
+2. **Find the idea**: one concept drawn from the content (Section 1.7).
+3. **Set the frame**: canvas size, margins, grid, primary alignment axis.
+4. **Set the type system**: 1–2 typefaces, type scale, weights, line heights.
+5. **Lay out in grayscale first**: build the hierarchy with only grays, size, weight, and spacing.
+6. **Then add color**: primary, accent, functional colors — with restraint.
+7. **Finally add imagery and details**: photos, icons, minimal decoration.
+8. **Render and look**: actually render the design (open it in a browser, export a preview, or take a screenshot) at the target size — and for responsive work, at both desktop and mobile widths. Never deliver a design you haven't seen. Look for overlaps, overflow, clipped text, elements touching edges, and dead gaps.
+9. **Check**: go through the checklist below, fix issues, re-render, then deliver.
+
+---
+
+## 9. Pre-Delivery Checklist
+
+**Hierarchy**
+- [ ] Is there one clear design idea that comes from the content? Would it still feel specific if you swapped in another brand's text? (If yes, it's generic.)
+- [ ] Squint test: is the first thing you see the most important information?
+- [ ] Are there 2–3 hierarchy levels, each clearly distinct?
+- [ ] Can any element be removed without losing information?
+
+**Typography**
+- [ ] ≤ 2 typefaces, ≤ 4–6 sizes, all from one consistent scale?
+- [ ] Weights skip a step (clearly different)?
+- [ ] Body text large enough (screen ≥ 16px; slides ≥ 24px)?
+- [ ] Line length appropriate (45–75 characters)?
+- [ ] Line height appropriate (body 1.4–1.6, headings tighter)?
+- [ ] No widows/orphans, rivers, straight quotes, or hyphens used as dashes?
+
+**Alignment & spacing**
+- [ ] Every element aligns to something? Is there one clear primary axis?
+- [ ] Spacing on a 4/8 grid, with within-group spacing < between-group spacing?
+- [ ] Generous margins; nothing crammed into corners or against edges?
+- [ ] No shapeless empty holes — every large gap has a purpose?
+
+**Color**
+- [ ] Body text contrast ≥ 4.5:1; large text and UI elements ≥ 3:1?
+- [ ] Restrained palette; accent used only where it matters most?
+- [ ] No information conveyed by color alone?
+
+**Consistency**
+- [ ] Same-kind elements (headings, buttons, cards, icons, radii, shadows) consistent throughout?
+- [ ] No distorted images; icons from one set?
+
+**Context**
+- [ ] Readable in the target medium and size? (small phone screen, projection from the back of the room, print with bleed)
+- [ ] Responsive layout has no overflow, overlap, or undersized tap targets on narrow screens?
+
+---
+
+## Appendix: One-Line Reminders
+
+> **Content before form. Hierarchy before decoration. Grayscale before color.**
+> **Either the same or very different. You can't go wrong with left alignment, white space, or one fewer typeface.**
+> **Double the size, skip a weight, group with space, align to one axis, avoid the corners, keep contrast strong.**
+> **Rules can be broken — but only on purpose.**

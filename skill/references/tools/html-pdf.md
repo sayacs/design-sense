@@ -1,0 +1,28 @@
+# Route: HTML/CSS → PNG / PDF (default)
+
+Use when the user has no design software, or wants a file they can open anywhere. Every AI with code execution or artifact support can do this.
+
+## Setup
+
+- One self-contained HTML file; CSS inline in `<style>`; assets by relative path (`assets/…`) or embedded.
+- Fonts: free fonts (e.g., Google Fonts). For offline/print reliability, download the font file and load it with `@font-face`. Check the license before using any font commercially.
+- Icons: inline SVG from one library (see `../icons.md`). Don't hotlink from CDNs in final deliverables.
+
+## Social / screen graphics
+
+- Make the canvas a fixed-size element at the exact pixel size (e.g., `width:1080px; height:1350px`), `body{margin:0}`.
+- Render with a headless browser (e.g., Playwright/Chromium) and screenshot the element to PNG. Use `deviceScaleFactor: 2` for a sharper 2× export if the platform accepts it.
+
+## Print
+
+- Set the page in physical units: `@page { size: 154mm 216mm; margin: 0 }` (= A5 148×210 + 3 mm bleed each side).
+- Build each panel as a box of trim size + bleed; place crop marks outside the bleed if the printer needs them.
+- Show trim, safe-area and fold guides on screen only (`@media print { .guide { display:none } }`).
+- Export with the browser's print-to-PDF (`page.pdf({ preferCSSPageSize: true, printBackground: true })`).
+- **Limitation:** browser PDFs are RGB with no PDF/X compliance. Say so in the delivery note; recommend the print shop or Illustrator/Affinity convert to CMYK, or rebuild the final art there.
+
+## Check
+
+- Run `../../scripts/audit.js <file.html> <outprefix> <width> <height> [fullPage]` to screenshot and report font sizes, families, weights, minimum size, low-contrast text and horizontal overflow.
+- Known false positives: text over gradients/background images or pseudo-elements (the script reads the nearest solid background), and scaled SVG text. Verify those visually.
+- Look at the screenshot yourself before delivering.

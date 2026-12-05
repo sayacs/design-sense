@@ -1,0 +1,48 @@
+# Anti-Patterns — The Most Common AI Design Mistakes
+
+Read before starting and again before delivering. Every item here has been observed in real AI output.
+
+## 7. The Most Common AI Design Mistakes (Avoid These)
+
+> These are the "rushed" mistakes AI models make most often. Read this before starting, and check against it again when finished.
+
+**Hierarchy & content**
+- ❌ Every element the same size and weight; no focal point.
+- ❌ Too many type sizes (7–8+), or adjacent sizes only 1–2px apart.
+- ❌ Weight changes too subtle (Regular vs. Medium).
+- ❌ Cramming in all information without editing; slides full of text.
+- ❌ Inventing meaningless placeholder content, fake statistics, or fake logo walls to "fill" space.
+
+**Alignment & spacing**
+- ❌ Centering everything by default, including long paragraphs and lists.
+- ❌ Mixing left and center alignment in the same area.
+- ❌ Arbitrary spacing (13px, 17px, 22px), or identical spacing everywhere so grouping disappears.
+- ❌ A heading closer to the previous paragraph than to its own content.
+- ❌ Elements touching edges or stuffed into corners; insufficient margins.
+
+**Typography**
+- ❌ 3+ typefaces, or two similar typefaces together.
+- ❌ Thin/Light weights for body text; small light-gray text on light backgrounds.
+- ❌ Body line height too tight (≤ 1.3) or headings too loose (≥ 1.5).
+- ❌ Long paragraphs in ALL CAPS, centered, or justified in narrow columns.
+- ❌ Body lines far too long (one line spanning the full screen width).
+
+**Color**
+- ❌ Too many colors; rainbow palettes; a different color for every card.
+- ❌ Generic "AI look": purple-blue gradient backgrounds, neon glows, glassmorphism — unrelated to the content.
+- ❌ Light gray text with contrast below 4.5:1.
+- ❌ Text placed directly on busy images with no scrim.
+- ❌ Information conveyed by color alone.
+
+**Concept**
+- ❌ Correct but generic: follows every rule, yet could belong to any brand if you swapped the text.
+- ❌ A timid, plain layout for expressive work (posters, covers) where impact was needed.
+- ❌ Shapeless dead space left in the middle of the composition.
+
+**Decoration & components**
+- ❌ Emoji instead of icons; icons from several libraries; mixed icon styles (outline + filled + color) in one design.
+- ❌ Icons scaled up without adjusting stroke width, or icons in random colors.
+- ❌ Meaningless decoration: gradients, shadows, dots, waves, and blurred blobs everywhere.
+- ❌ Cards inside cards; border + shadow + background color all at once.
+- ❌ Inconsistent corner radii; multiple "primary" buttons.
+- ❌ Stretched or distorted images.

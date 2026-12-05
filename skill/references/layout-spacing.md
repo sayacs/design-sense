@@ -1,0 +1,56 @@
+# Layout & Spacing
+
+Read when composing a layout, setting margins and gaps, aligning, or placing images and UI components.
+
+## 4. Spacing System
+
+- Use a **4pt / 8pt grid**: all spacing and sizes are multiples of 4 or 8.
+  ```
+  4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128
+  ```
+- **Spacing expresses relationships** (proximity):
+  - Tightly related (label + input, title + subtitle): 4–8
+  - Elements within a group: 12–16
+  - Between groups: 24–48
+  - Between sections: 64–128
+- **Headings sit close to what follows and far from what precedes**: space above a heading ≈ 2× the space below it.
+- **Don't make all spacing equal** — uniform spacing destroys hierarchy and grouping.
+- Button padding: horizontal ≈ 2× vertical (e.g., `12px 24px`).
+- Minimum touch target: **44×44pt (iOS) / 48×48dp (Android)**.
+- Margins: mobile 16–24px; desktop content max-width ~1200–1440px; reading column max ~680–720px (~65 characters, or `max-width: 65ch`).
+
+---
+
+## 6. Layout
+
+### 6.1 Composition
+
+- **Reading paths**: left-to-right readers scan in a **Z pattern** (visual, few elements) or **F pattern** (text-heavy pages). Put the most important thing top-left or at the visual center.
+- **Symmetry vs. asymmetry**: symmetry feels stable and formal; asymmetry feels modern and dynamic. Balance asymmetry with white space and visual weight.
+- **Rule of thirds**: place key elements near third-line intersections rather than dead center or in corners.
+- **Visual weight**: large, dark, saturated, and complex elements are "heavier." Distribute weight intentionally.
+- Keep **one clear primary alignment line**; avoid every element aligning to a different place.
+
+### 6.2 Choosing Alignment
+
+- Default: **everything left-aligned**.
+- Center: only for short headings, covers, single-focus posters, empty states. **Never mix left and center alignment in the same block.**
+- Right: numbers and prices in table columns, or deliberate editorial layouts.
+- Justified: only in wide columns with good hyphenation, mainly in print. Not on the web without `hyphens: auto`, and never in narrow columns.
+
+### 6.3 Images & Graphics
+
+- Preserve aspect ratio; **never stretch or squash images**. Crop (`object-fit: cover`) instead.
+- Images in a set share the same aspect ratio, corner radius, and treatment.
+- Icons: see `icons.md` — one library, one style per design.
+- Keep illustration and photo styles consistent; don't mix multiple styles.
+
+### 6.4 Components & UI Details
+
+- Corner radii: one global set (e.g., 4 / 8 / 16). Nested radii: **outer radius = inner radius + padding**.
+- Shadows: light, soft, consistent direction (one light source). Use sparingly; avoid heavy stacked shadows.
+- Border **or** shadow — usually not both.
+- Avoid cards inside cards inside cards.
+- Button hierarchy: **one primary button per view** (solid accent); others are secondary (outline / tinted) or text buttons.
+- Forms: labels above inputs, left-aligned; never use placeholder text as the only label.
+- Tables: numbers right-aligned, text left-aligned; minimize vertical lines; use zebra stripes or thin horizontal rules; clear contrast between header and body.

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Friday Night Jazz at The Blue Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #0d1220; }
+  .poster {
+    position: absolute; top: 0; left: 0;
+    width: 1080px; height: 1350px; overflow: hidden;
+    color: #f3e6cf;
+    font-family: 'Jost', sans-serif;
+    background:
+      radial-gradient(ellipse 760px 640px at 540px 470px, rgba(232,150,72,0.30) 0%, rgba(160,72,40,0.14) 45%, rgba(0,0,0,0) 75%),
+      radial-gradient(ellipse 1200px 900px at 540px 1350px, rgba(60,24,24,0.55) 0%, rgba(0,0,0,0) 70%),
+      linear-gradient(180deg, #121a2e 0%, #0e1426 55%, #140f18 100%);
+  }
+  /* fine grain */
+  .poster::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .08;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .frame { position: absolute; inset: 36px; border: 1px solid rgba(214,168,104,0.35); }
+  .frame::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(214,168,104,0.15); }
+
+  .topbar {
+    position: absolute; top: 82px; left: 92px; right: 92px;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    font-size: 17px; letter-spacing: .32em; text-transform: uppercase; font-weight: 400;
+    color: #d6a868;
+  }
+  .topbar .dot { width: 6px; height: 6px; border-radius: 50%; background: #d6a868; display: inline-block; }
+
+  /* stage light: glowing disc + concentric rings */
+  .rings { position: absolute; left: 0; top: 0; }
+  .orb {
+    position: absolute; left: 540px; top: 470px; width: 340px; height: 340px;
+    margin: -170px 0 0 -170px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 42%, #f7c983 0%, #e39150 38%, #b2532f 72%, #6e2a22 100%);
+    box-shadow: 0 0 120px 30px rgba(232,140,70,0.35), 0 0 260px 80px rgba(200,100,50,0.18);
+  }
+
+  .presents {
+    position: absolute; top: 210px; left: 0; width: 100%; text-align: center;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 34px; color: #e7cfa6;
+    letter-spacing: .02em;
+  }
+  .title { position: absolute; top: 300px; left: 0; width: 100%; text-align: center; }
+  .title .friday {
+    display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400;
+    font-size: 150px; line-height: 1; color: #fff4e2;
+    text-shadow: 0 4px 40px rgba(60,20,10,0.55);
+  }
+  .title .night {
+    display: block; margin-top: 2px;
+    font-family: 'Cormorant Garamond', serif; font-weight: 500;
+    font-size: 196px; line-height: .9; letter-spacing: .01em; text-transform: uppercase; color: #fff4e2;
+    text-shadow: 0 6px 50px rgba(40,12,8,0.6);
+  }
+  .venue {
+    position: absolute; top: 688px; left: 0; width: 100%; text-align: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 46px; color: #f0d9b3;
+  }
+  .venue em { font-style: italic; color: #d6a868; }
+
+  .datebar {
+    position: absolute; top: 772px; left: 150px; right: 150px;
+    display: flex; align-items: center; justify-content: center; gap: 34px;
+    font-size: 26px; letter-spacing: .28em; text-transform: uppercase; font-weight: 400; color: #f3e6cf;
+  }
+  .datebar .rule { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(214,168,104,0), rgba(214,168,104,.7)); }
+  .datebar .rule.r { background: linear-gradient(90deg, rgba(214,168,104,.7), rgba(214,168,104,0)); }
+  .datebar .sep { color: #d6a868; }
+
+  .lineup { position: absolute; top: 852px; left: 0; width: 100%; text-align: center; }
+  .lineup .label {
+    font-size: 15px; letter-spacing: .5em; text-transform: uppercase; color: #d6a868; margin-bottom: 20px;
+  }
+  .lineup .act {
+    font-family: 'Cormorant Garamond', serif; font-size: 48px; line-height: 1.15; color: #fff4e2;
+  }
+  .lineup .act.sub { font-style: italic; color: #f0d9b3; }
+  .lineup .diamond {
+    display: block; width: 7px; height: 7px; margin: 8px auto; transform: rotate(45deg);
+    background: #b2532f;
+  }
+
+  .footer {
+    position: absolute; left: 92px; right: 92px; bottom: 82px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end;
+    border-top: 1px solid rgba(214,168,104,0.35); padding-top: 26px;
+  }
+  .footer .col { font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: #d6a868; }
+  .footer .col strong {
+    display: block; margin-top: 8px; font-family: 'Cormorant Garamond', serif; font-weight: 500;
+    font-size: 40px; letter-spacing: .02em; text-transform: none; color: #fff4e2;
+  }
+  .footer .right { text-align: right; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="orb"></div>
+  <svg class="rings" width="1080" height="1350" viewBox="0 0 1080 1350" aria-hidden="true">
+    <g fill="none" stroke="#d6a868">
+      <circle cx="540" cy="470" r="230" stroke-opacity=".28"/>
+      <circle cx="540" cy="470" r="290" stroke-opacity=".18"/>
+      <circle cx="540" cy="470" r="360" stroke-opacity=".11"/>
+      <circle cx="540" cy="470" r="440" stroke-opacity=".06"/>
+    </g>
+  </svg>
+  <div class="frame"></div>
+
+  <div class="topbar">
+    <span>The Blue Room</span>
+    <span class="dot"></span>
+    <span style="text-align:right">Dec 19</span>
+  </div>
+
+  <div class="presents">an evening of live music</div>
+
+  <div class="title">
+    <span class="friday">Friday Night</span>
+    <span class="night">Jazz</span>
+  </div>
+
+  <div class="venue">at <em>The Blue Room</em></div>
+
+  <div class="datebar">
+    <span class="rule"></span>
+    <span>Fri, Dec 19</span><span class="sep">&middot;</span><span>8 PM</span>
+    <span class="rule r"></span>
+  </div>
+
+  <div class="lineup">
+    <div class="label">Featuring</div>
+    <div class="act">Mara Quinn Trio</div>
+    <span class="diamond"></span>
+    <div class="act sub">The Late Hours</div>
+    <span class="diamond"></span>
+    <div class="act sub">DJ Sol</div>
+  </div>
+
+  <div class="footer">
+    <div class="col">Venue<strong>214 Harbor St</strong></div>
+    <div class="col" style="text-align:center">Tickets<strong>$15</strong></div>
+    <div class="col right">Online<strong>bluroomjazz.com</strong></div>
+  </div>
+</div>
+</body>
+</html>
