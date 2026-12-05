@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `tools/html-pdf.md`: how to run `audit.js` when Playwright is not installed globally (`NODE_PATH`).
 - `layout-spacing.md` §6.2d: equal units with unequal content (same sections, aligned across units, empty slots stay empty); §6.3: white-background product photos on tinted panels.
 - `typography.md` §3.3: choose and name the type scale before layout; list every size before delivery.
 - `tools/html-pdf.md`: layout techniques (CSS subgrid for aligned units, multiply blend, scale as variables). Synced into `prompt/FULL.md`. (From redoing the promotion test as a fixed A4 page.)

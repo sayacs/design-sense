@@ -30,6 +30,7 @@ Use when the user has no design software, or wants a file they can open anywhere
 ## Check
 
 - Run `../../scripts/audit.js <file.html> <outprefix> <width> <height> [fullPage]` to screenshot and report font sizes, families, weights, minimum size, low-contrast text and horizontal overflow.
+- The script needs Playwright (`npm i playwright`, then `npx playwright install chromium`). If Playwright is installed in another folder rather than globally or next to the script, point Node to it first: `NODE_PATH=/path/to/that/node_modules node audit.js …`.
 - Known false positives: text over gradients/background images or pseudo-elements (the script reads the nearest solid background), and scaled SVG text. Verify those visually.
 - Look at the screenshot yourself before delivering.
 - **Check the fallback font too.** If the brand font is installed on your machine (or only loads in some environments), the render can look right while most viewers see the fallback. Temporarily force the fallback (e.g., `document.body.style.fontFamily = 'Nunito, sans-serif'`) and check wrapping, overflow and line breaks again.
