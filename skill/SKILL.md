@@ -51,7 +51,7 @@ If unsure what the user has, ask once; otherwise default to HTML/PDF, which ever
 
 - Social media posts, stories, ads, thumbnails → `references/media/social-media.md`
 - Anything printed (flyers, posters, cards, booklets, stickers) → `references/media/print.md`
-- Slides and presentations → `references/media/slides.md`
+- Slides and presentations, and any chart or figure → `references/media/slides.md`
 - Email newsletters and promotional emails → `references/media/email.md`
 - Marketplace listings, Amazon A+ / Brand Story, store banners → `references/media/ecommerce.md`
 - More than one language, or a non-English language → `references/localization.md`
@@ -72,7 +72,8 @@ If unsure what the user has, ask once; otherwise default to HTML/PDF, which ever
 - Real placeholders instead of invented content. Check requested claims and counts against the product facts; flag conflicts instead of designing them in.
 - Dates, weekdays, totals, units and derived figures checked by calculation, including your own sample content.
 - Anything the reader must read or act on (dates, prices, places, CTAs, body text) is set functionally; expression is reserved for short hero text.
-- Must-read secondary information (price, time slot, address, the next step, a chart's sample and source) is findable and readable within a few seconds at the real viewing size: it is support, not small print.
+- Must-read secondary information (price, time slot, address, the next step, a chart's sample and source) is findable and readable within a few seconds at the real viewing size: it is support, not small print. Keep it next to what it belongs to: the offer code under the offer, the conditions beside the price, the place under the date, a figure's unit and period with the figure.
+- Missing key assets: the design still works without them; every placeholder says what goes there; nothing the reader acts on depends on a placeholder.
 - Fixed formats: size from the canvas and measure the result. The longest line fits inside the margins; full pages end near the bottom margin, neither past it nor far short of it.
 - Decoration sits below the content and crosses no text; the planned idea is visible in the final render.
 - Headlines break by sense; phone numbers, prices, dates and web addresses never wrap.

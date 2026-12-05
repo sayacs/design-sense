@@ -4,7 +4,7 @@
 //   --safe=250,0,250,0 reserved margins in px (platform UI, duration badge…); text inside them is reported.
 //                      A single box can be given as --keepout=x,y,w,h (repeatable with ;) e.g. a thumbnail's time badge.
 //   Mark deliberate exceptions with data-audit-ignore (bleeding type, intended overlap) and photo placeholders with data-media.
-//   Exit code: 0 = no hard faults, 1 = hard faults (text outside/clipped/covered/overlapping/in a reserved zone, missing font or file), 2 = could not load or audit.
+//   Exit code: 0 = no hard faults, 1 = hard faults (text outside/clipped/covered/overlapping/in a reserved zone, date with the wrong weekday, missing font or file), 2 = could not load or audit.
 const { chromium } = require('playwright');
 const args = process.argv.slice(2), flags = Object.fromEntries(args.filter(a => a.startsWith('--')).map(a => { const i = a.indexOf('='); return i < 0 ? [a.slice(2), true] : [a.slice(2, i), a.slice(i + 1)]; }));
 const [file, out, w, h, full] = args.filter(a => !a.startsWith('--'));
@@ -136,11 +136,24 @@ const [file, out, w, h, full] = args.filter(a => !a.startsWith('--'));
         fill = { topSpacePct: pct(merged[0][0] - C.top), bottomSpacePct: pct(C.bottom - merged[merged.length - 1][1]), largestEmptyBandPct: pct(gap), largestEmptyBandStartsAtPct: pct(gapAt - C.top) };
       }
     }
+    // Dates written with a weekday: the weekday must match the date (catches invented sample dates too).
+    const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+    const DAYS = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+    const mi = m => MONTHS.findIndex(x => x.startsWith(m.toLowerCase().slice(0, 3))), di = d => DAYS.findIndex(x => x.startsWith(d.toLowerCase().slice(0, 3)));
+    const txt = root.innerText.replace(/\s+/g, ' '), wd = '(Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri|Sat|Sun)[a-z]*\.?', mo = '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?', dateMismatch = [];
+    for (const [re, order] of [[new RegExp(`\\b${wd},? (\\d{1,2})(?:st|nd|rd|th)? ${mo},? (\\d{4})`, 'gi'), 'dmy'], [new RegExp(`\\b${wd},? ${mo} (\\d{1,2})(?:st|nd|rd|th)?,? (\\d{4})`, 'gi'), 'mdy']]) {
+      for (const m of txt.matchAll(re)) {
+        const [day, mon] = order === 'dmy' ? [+m[2], m[3]] : [+m[3], m[2]], dt = new Date(Date.UTC(+m[4], mi(mon), day));
+        if (mi(mon) < 0 || dt.getUTCDate() !== day) { dateMismatch.push(`${label(m[0], 40)}: no such date`); continue; }
+        if (dt.getUTCDay() !== di(m[1])) dateMismatch.push(`${label(m[0], 40)} is a ${DAYS[dt.getUTCDay()].replace(/^./, c => c.toUpperCase())}`);
+      }
+    }
     const report = {
       canvas: `${Math.round(C.width)}x${Math.round(C.height)}`,
       fontSizes: [...sizes].sort((a, b) => a - b), families: [...fams], weights: [...weights].sort(), minFontPx: minSize,
       lowContrastCount: lowContrast.length, lowContrast: lowContrast.slice(0, 8), centeredLongParagraphs: centeredLong, approxMaxCharsPerLine: longest,
       horizontalOverflow: document.documentElement.scrollWidth > innerWidth,
+      dateWeekdayMismatch: dateMismatch.slice(0, 6),
       fontsNotLoaded: [...fams].filter(f => !/^(serif|sans-serif|monospace|system-ui|cursive|fantasy|-apple-system)$/i.test(f) && !document.fonts.check(`16px "${f}"`)),
       contrastOnImageOrGradient: [...uncheckable].slice(0, 6), textInReservedZone: [...inReserved].slice(0, 6),
       outsideCanvas: outside.slice(0, 6), clipped: [...clipped].slice(0, 6), minEdgeDistancePct: +(minEdge / Math.min(C.width, C.height) * 100).toFixed(1), closestToEdge: edgeText.slice(0, 28),
@@ -152,6 +165,7 @@ const [file, out, w, h, full] = args.filter(a => !a.startsWith('--'));
     if (report.lowContrastCount) warn.push(`${report.lowContrastCount} low-contrast text items`);
     if (uncheckable.size) warn.push(`${uncheckable.size} text items over an image or gradient: check contrast by eye`);
     if (inReserved.size) warn.push('text inside a reserved/safe zone');
+    if (dateMismatch.length) warn.push('date and weekday do not match: ' + dateMismatch.join('; '));
     if (report.fontsNotLoaded.length) warn.push('font not loaded (fallback in use): ' + report.fontsNotLoaded.join(', '));
     if (outside.length) warn.push('text outside the canvas');
     if (clipped.size) warn.push('text clipped by its container');
@@ -167,7 +181,7 @@ const [file, out, w, h, full] = args.filter(a => !a.startsWith('--'));
   }, [flags.canvas || null, !!full && full !== 'false', flags.safe ? String(flags.safe).split(',').map(Number) : null, flags.keepout ? String(flags.keepout).split(';').map(k => k.split(',').map(Number)) : []]).catch(e => fail('audit failed: ' + e.message));
   r.failedLoads = [...new Set(failedLoads)].slice(0, 8);
   if (r.failedLoads.length) r.warnings.push('files failed to load: ' + r.failedLoads.length);
-  const hard = r.outsideCanvas.length + r.clipped.length + r.textOverlap.length + r.textCovered.length + r.textInReservedZone.length + r.fontsNotLoaded.length + r.failedLoads.length;
+  const hard = r.outsideCanvas.length + r.clipped.length + r.textOverlap.length + r.textCovered.length + r.textInReservedZone.length + r.dateWeekdayMismatch.length + r.fontsNotLoaded.length + r.failedLoads.length;
   r.hardFaults = hard;
   console.log(JSON.stringify(r, null, 1));
   await b.close();

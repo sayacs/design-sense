@@ -27,7 +27,7 @@ Keep the draft's structure unless you have a reason to change it, and name that 
 **List every input and its status before the first artboard.** Purpose, audience, viewing time and place, channel, sizes, number of pieces and their order, file formats, required content and assets. Mark each one: *provided* · *sample is fine* · *to be supplied* · *to confirm* · *conflict*. Keep a note of where each required value came from. If the job is a reduced test or a first round (e.g., "the full brochure is 8 pages; this round is the cover and 2 pages"), write down both the full scope and this round's scope.
 
 **Check the facts against each other, the calendar and arithmetic.** This applies equally to sample content you write yourself.
-- **Dates and weekdays:** compute the weekday for every date (don't guess); check times, time zones and that sequences run in order (doors before start, deadline before event).
+- **Dates and weekdays:** compute the weekday for every date (don't guess; `scripts/audit.js` flags written dates whose weekday is wrong); check times, time zones and that sequences run in order (doors before start, deadline before event).
 - **Numbers:** totals add up; percentages vs. percentage points are not mixed; currency and units are stated and consistent (net weight, volume, servings).
 - **Derived figures** (savings, payback, growth): calculate them, and keep the formula, the inputs and the rounding rule in the working notes. A threshold counted in whole events takes the first whole number that reaches it: $2.90 ÷ ($0.38 − $0.06) = 9.06 → it pays back after **10** uses, not 9.
 - **Title vs. content:** if the brief names one thing and the content describes another (a "powder" label whose ingredients describe a cream), stop and ask, or design for the brief and flag it. Never resolve it silently.
@@ -35,6 +35,11 @@ Keep the draft's structure unless you have a reason to change it, and name that 
 - Arithmetic that checks out is not proof that a claim is true: "the three contributions add up to the total" says nothing about whether each contribution is right.
 
 Check the facts before the type and the composition: a wrong date or price costs more than a weak layout.
+
+**When a key asset is missing** (product photo, logo, portrait, the client's chart data), the design must still work without it. Missing assets were the most frequent main problem in an independent review of 100 test designs: an empty box in the hero position leaves nothing to judge.
+- **Prefer a layout the type and content can carry**, with the photo in a supporting role, unless the brief is about the image (a property flyer, a product cover). Then say plainly that the piece can't be judged until the photo arrives.
+- **Label every placeholder with what goes there:** subject, crop, orientation and who supplies it (`[Photo: house at dusk, full bleed, landscape. Client supplies]`), at the exact size it will occupy.
+- **Nothing the reader acts on depends on a placeholder.** Keep the address, phone number and booking details as live text, not inside a logo or image you don't have.
 
 **Reference images (including competitors')** show the *structure* the client wants (e.g., a range overview, a gift scene, a credentials panel). Borrow that structure, never the look, wording or claims. Numbers in a competitor's image (years, users, awards) belong to the competitor; use only facts the client can verify.
 

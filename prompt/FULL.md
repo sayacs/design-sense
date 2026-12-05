@@ -99,6 +99,10 @@ Do not jump to picking colors or adding decoration. Answer these five questions 
 8. **Check the requirements against the facts.** A requested claim that isn't true for the product (e.g., "wireless" on a wired product), counts that don't match (4 tiles, 3 products), a row copied from another brief, a reference that doesn't show what the brief says → don't design it in; flag it. Reference and competitor images show the *structure* wanted; never copy their look, wording or claims.
 9. **Check the facts against each other, the calendar and arithmetic** — including sample content you write yourself. Compute the weekday of every date; check times, time zones and order; totals add up; percentages vs. percentage points; currency and units. Calculate derived figures and keep the formula and rounding (a threshold counted in whole uses takes the first whole number that reaches it: 9.06 → 10). If the brief names one thing and the content describes another (a "powder" label with cream ingredients), stop and ask or flag it. Unverifiable or unapproved values stay as placeholders and the piece is marked *pending verification*. Fix facts before type and composition.
 10. **List the inputs and the deliverables.** Mark each input *provided / sample is fine / to be supplied / to confirm / conflict*, and write the deliverables list: every file the client expects, its size and format (Section 10).
+11. **When a key asset is missing** (product photo, logo, portrait, the client's chart data), the design must still work without it. Missing assets were the most frequent main problem in an independent review of 100 test designs: an empty box in the hero position leaves nothing to judge.
+    - **Prefer a layout the type and content can carry**, with the photo in a supporting role, unless the brief is about the image (a property flyer, a product cover). Then say plainly that the piece can't be judged until the photo arrives.
+    - **Label every placeholder with what goes there:** subject, crop, orientation and who supplies it (`[Photo: house at dusk, full bleed, landscape. Client supplies]`), at the exact size it will occupy.
+    - **Nothing the reader acts on depends on a placeholder.** Keep the address, phone number and booking details as live text, not inside a logo or image you don't have.
 
 > Laying things out before establishing a content hierarchy is the most common and most damaging mistake.
 
@@ -566,6 +570,16 @@ Licenses below were checked against the npm registry (Dec 2026). Always confirm 
 - **Email:** confirm it's really an email (a .docx may mean a fixed page); 600–640px, stacks on mobile; most readers see the **fallback font**, so check it; key info as live text, never only in images; alt text; dark mode; unsubscribe + address; lead with the offer, not a decorative header.
 - **Marketplaces (Amazon A+, Brand Story, listings):** keep platform overlay areas quiet; main image on pure white with the product only; A+ commonly forbids prices, promotions, reviews, competitor comparisons and unverifiable claims (check current guidelines); color variants parallel across all images.
 
+### 6.7 Figures and claims (also for infographics, reports and posts with numbers)
+
+- **The unit, period and source sit with the number**, in the chart title or directly under the figure, not in a footer far away. "9 / 14 / 23" means nothing until it says "new clients per month, Jan–Mar 2027".
+- **Charts tell the truth about scale:** bars start at zero, axes are labelled, equal spacing means equal intervals. A timeline with evenly spaced dots for uneven gaps must say it is not to scale.
+- **Say what kind of number it is:** a target, a pilot result, a measured result or a verified fact. Never let a goal read like an outcome; put the evidence type next to the figure.
+- **Sample figures must look like samples.** Placeholder data in a test or review draft gets a visible "sample data" label next to it (not a footnote), so a screenshot can't be mistaken for real results.
+- **Claims that need approval** (clinical, financial, legal, environmental) stay marked as pending until the client provides the source.
+
+- Speaker notes hold the detail; the slide holds the point.
+
 ## 7. The Most Common AI Design Mistakes (Avoid These)
 
 > These are the "rushed" mistakes AI models make most often. Read this before starting, and check against it again when finished.
@@ -587,7 +601,9 @@ Licenses below were checked against the npm registry (Dec 2026). Always confirm 
 
 **Analysis & structure**
 - ❌ A big title over three or four equal columns used for steps, causes or comparisons.
-- ❌ Must-read secondary info (price, time slot, address, sample size, next step) squeezed into a footer.
+- ❌ Must-read secondary info (price, time slot, address, sample size, next step) squeezed into a footer, or separated from what it qualifies (offer code below the footer line, address far from the date).
+- ❌ A placeholder as the hero; booking details hidden inside a logo or image that hasn't been supplied.
+- ❌ Figures without unit, period or source nearby; targets that read like results; sample data that could pass for real.
 - ❌ Designing for the wrong format (a banded, web-style layout for a fixed A4 page; an email when the user's draft was a page).
 - ❌ The campaign name or a header band as the heaviest area while the offers are the real message.
 - ❌ One of several equal items looking more important by accident (bigger image, darker panel, unique color, heavier position).

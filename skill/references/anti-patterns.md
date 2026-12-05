@@ -23,7 +23,9 @@ Read before starting and again before delivering. Every item here has been obser
 
 **Analysis & structure**
 - ❌ A big title over three or four equal columns used for steps, causes or comparisons.
-- ❌ Must-read secondary info (price, time slot, address, sample size, next step) squeezed into a footer.
+- ❌ Must-read secondary info (price, time slot, address, sample size, next step) squeezed into a footer, or separated from what it qualifies (offer code below the footer line, address far from the date).
+- ❌ A placeholder as the hero; booking details hidden inside a logo or image that hasn't been supplied.
+- ❌ Figures without unit, period or source nearby; targets that read like results; sample data that could pass for real.
 - ❌ Designing for the wrong format (a banded, web-style layout for a fixed A4 page; an email when the user's draft was a page).
 - ❌ The campaign name or a header band as the heaviest area while the offers are the real message.
 - ❌ One of several equal items looking more important by accident (bigger image, darker panel, unique color, heavier position).
