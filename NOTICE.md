@@ -24,16 +24,20 @@ Design Sense is licensed under Apache-2.0 (see `LICENSE`). It builds on ideas an
 
 ## Typography teaching
 
-The "Ten rules of functional typography" in `skill/references/typography.md` are paraphrased from Chris Do / The Futur ("Typography Tutorial – 10 rules to help you rule type"). The grid quote is attributed to Massimo Vignelli.
+The "Ten rules of functional typography" in `skill/references/typography.md` are paraphrased from Chris Do / The Futur ([Typography Tutorial - 10 rules to help you rule type](https://www.youtube.com/watch?v=QrNi9FmdlxY)). The grid quote is attributed to Massimo Vignelli.
 
 ## Additional teaching sources
 
-Ideas in `typography.md` §2.0, `fundamentals.md` §1.3, and `layout-spacing.md` §6.2b–6.2c are paraphrased from public videos. Credits (original wording is not reproduced):
-- Chris Do / The Futur — "How Typography Elevates Design from Good to Great (Masterclass Part 2/3)" — functional vs. expressive typography; contrast and reading order. https://rosetta.to/u/thefutur/how-typography-elevates-design-from-good-to-great-masterclass-part-2-3 (third-party index of the YouTube video)
-- The Futur — "Improve Your Typography: Poster Design Critique" — block-first, subtract-first poster workflow.
-- "How To Draw And Use Fibonacci Grid In Your Design Layout" — Fibonacci grid method; a mirror page attributes it to Chris Do / The Futur. https://www.espinoinsurance.com/video/m6RtnJ68eTr/How-To-Draw-And-Use-Fibonacci-Grid-In-Your-Design-Layout.html
+Ideas in `typography.md` §2.0, `fundamentals.md` §1.3, and `layout-spacing.md` §6.2b–6.2c are paraphrased from public videos by Chris Do. Original wording is not reproduced. Titles and channels were checked against YouTube's public metadata.
+- The Futur — [How Typography Elevates Design from Good to Great (Masterclass Part 2/3)](https://www.youtube.com/watch?v=ITcFFuKO2pU) — functional vs. expressive typography; contrast and reading order.
+- The Futur Academy — [How To Draw And Use Fibonacci Grid In Your Design Layout](https://www.youtube.com/watch?v=n6BsmS68uAo) — Fibonacci grid method.
+- The Futur — [Improve Your Typography: Poster Design Critique](https://www.youtube.com/watch?v=0fvEFIkT7pM) — block-first, subtract-first poster workflow.
 
-The YouTube originals were not re-checked; confirm exact titles, dates and URLs before a release.
+Further viewing (background, not copied):
+- The Futur — [Graphic Design Tutorial: Typography Design & Art Direction](https://www.youtube.com/watch?v=DLeSPCTA9Wg)
+- The Futur Academy — [Graphic Design Tutorial: Typography Design & Art Direction pt. 1](https://www.youtube.com/watch?v=_1MIAMxixag)
+
+Channels: [The Futur](https://www.youtube.com/@thefutur) · The Futur Academy.
 
 ## Icon and font libraries
 
