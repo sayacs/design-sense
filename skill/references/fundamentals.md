@@ -54,6 +54,10 @@ Rules:
 - Turning down secondary information (smaller, lighter, thinner) is often more effective than turning up the primary.
 - **Squint test**: squint at the design. Is the first thing you see the most important thing?
 
+**Contrast creates the order of reading** (after Chris Do / The Futur):
+- Give the design a clear **primary / secondary / tertiary read**: headline, supporting line, then details.
+- Build each step with *contrast*, not decoration: size, weight, density, color and white space. If two levels look alike, merge them or push them apart.
+
 ### 1.4 White Space (Negative Space)
 
 - White space is not wasted space. It is part of the design — it **groups, emphasizes, and lets the composition breathe**.

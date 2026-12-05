@@ -26,6 +26,15 @@ Design Sense is licensed under Apache-2.0 (see `LICENSE`). It builds on ideas an
 
 The "Ten rules of functional typography" in `skill/references/typography.md` are paraphrased from Chris Do / The Futur ("Typography Tutorial – 10 rules to help you rule type"). The grid quote is attributed to Massimo Vignelli.
 
+## Additional teaching sources
+
+Ideas in `typography.md` §2.0, `fundamentals.md` §1.3, and `layout-spacing.md` §6.2b–6.2c are paraphrased from public videos. Credits (original wording is not reproduced):
+- Chris Do / The Futur — "How Typography Elevates Design from Good to Great (Masterclass Part 2/3)" — functional vs. expressive typography; contrast and reading order. https://rosetta.to/u/thefutur/how-typography-elevates-design-from-good-to-great-masterclass-part-2-3 (third-party index of the YouTube video)
+- The Futur — "Improve Your Typography: Poster Design Critique" — block-first, subtract-first poster workflow.
+- "How To Draw And Use Fibonacci Grid In Your Design Layout" — Fibonacci grid method; a mirror page attributes it to Chris Do / The Futur. https://www.espinoinsurance.com/video/m6RtnJ68eTr/How-To-Draw-And-Use-Fibonacci-Grid-In-Your-Design-Layout.html
+
+The YouTube originals were not re-checked; confirm exact titles, dates and URLs before a release.
+
 ## Icon and font libraries
 
 Libraries listed in `skill/references/icons.md` and `typography.md` are recommendations only; none are bundled. Each keeps its own license.

@@ -38,6 +38,16 @@ Read when composing a layout, setting margins and gaps, aligning, or placing ima
 - Right: numbers and prices in table columns, or deliberate editorial layouts.
 - Justified: only in wide columns with good hyphenation, mainly in print. Not on the web without `hyphens: auto`, and never in narrow columns.
 
+### 6.2b Start With Blocks, Then Add Detail (after Chris Do / The Futur)
+
+- At the sketch stage, treat elements as **abstract blocks** (color fields or outlines) and test where they sit and where the eye travels. A gentle "S"-shaped path through the layout is a good target.
+- **Subtract first**: remove elements, then unify type size and weight. Add detail and decoration only after the structure works.
+
+### 6.2c Optional Aid: a Fibonacci Grid
+
+- Use the sequence 1, 1, 2, 3, 5, 8, 13, 21 to divide the canvas into proportional areas and guide lines. Place **one anchor element first**, then relate the other elements to it by these proportions.
+- The grid is a tool, not a rule. Good layout comes from the relationships between elements; do not force elements onto a grid line if the result looks worse.
+
 ### 6.3 Images & Graphics
 
 - Preserve aspect ratio; **never stretch or squash images**. Crop (`object-fit: cover`) instead.

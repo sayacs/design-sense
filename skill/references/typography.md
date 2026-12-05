@@ -4,6 +4,12 @@ Read when choosing fonts, setting sizes, line height, or building a type hierarc
 
 ## 2. Typography
 
+### 2.0 Functional First, Expressive on Purpose (after Chris Do / The Futur)
+
+- Most everyday information (roughly 80–90%) should use **functional typography**: clear, readable, and set up so the reader gets the message without effort.
+- **Expressive typography** (letterforms treated as image, unusual arrangement) belongs in a few places: a poster, a headline, a title. It works because it makes the reader pause and decode.
+- Keep expressive type short. The longer the text, the more cognitive load it adds, so long text stays functional.
+
 ### 2.1 Ten Rules of Functional Typography (after Chris Do / The Futur)
 
 1. **Justify left (ragged right)**: when in doubt, align left. The eye finds the start of each line easily.
