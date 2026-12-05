@@ -9,6 +9,7 @@ Do not jump to picking colors or adding decoration. Answer these five questions 
 1. **Who is this for, and in what context will they see it?** (a glance on a phone / projected in a meeting room / printed and held / a poster seen from across the street)
 2. **What is the ONE thing the viewer must remember?** → This is the primary level.
 3. **What comes second and third?** → Secondary and tertiary levels. If there are more than 3 levels, merge or cut.
+   - **How do the items relate?** Equals (several products or offers at the same level), one featured, a sequence, a comparison? Equals must look equal. See `content-analysis.md`.
 4. **Is this functional or expressive design?**
    - Functional (80–90% of cases): body text, interfaces, instructions, reports, tables — **legibility first**.
    - Expressive: posters, covers, brand key visuals — can be bolder, but **the main message must still be readable**.
@@ -96,3 +97,19 @@ The rules in this file prevent mistakes. They do **not** create a good design on
 - **Rules can bend for the idea.** Centered type for a symmetrical, ceremonial poster, a huge cropped headline, a near-monochrome palette — all fine when they serve the concept and the main message stays legible. Note the departure in your delivery note.
 - **Expressive work should look expressive.** For posters, covers, and brand visuals, aim for more scale contrast (3–10×), more atmosphere, and one memorable focal image. Don't default to a plain, timid layout because it feels "safe".
 - Test: *Could this design belong to any other brand or event by swapping the text?* If yes, it has no idea yet.
+
+### 1.8 Match the Energy to the Audience and Occasion
+
+Restraint is a tool, not a default. The same rules produce a quiet layout or a lively one; choose the level the audience and occasion call for.
+
+| Occasion / audience | Energy | What changes |
+|---|---|---|
+| Finance, legal, healthcare information, B2B reports | calm | restrained palette, generous space, classic type, little decoration |
+| Premium / luxury | calm, refined | few colors, more space, fine type, one precise detail |
+| Retail promotion, sale | high | strong scale contrast, a confident accent color, bold prices |
+| Kids, family, festival, carnival, party | high, playful | more colors (each with a role), rounded or playful display type for headlines, illustration or shapes, movement, bigger scale contrast |
+| Community, education | warm, friendly | approachable type, warm accents, real photos |
+
+- **High energy is not chaos.** More color still means each color has a role (`color.md` §5.6); playful type is still only for short headlines; parallel items still look equal.
+- **Calm is not timid.** A calm design still needs one clear idea and a confident focal point.
+- Check: *Would the audience recognize this as made for them and for this occasion?* A kids' carnival flyer that looks like a bank brochure has failed, however correct it is.

@@ -9,6 +9,7 @@ Read when choosing fonts, setting sizes, line height, or building a type hierarc
 - Most everyday information (roughly 80–90%) should use **functional typography**: clear, readable, and set up so the reader gets the message without effort.
 - **Expressive typography** (letterforms treated as image, unusual arrangement) belongs in a few places: a poster, a headline, a title. It works because it makes the reader pause and decode.
 - Keep expressive type short. The longer the text, the more cognitive load it adds, so long text stays functional.
+- **Deciding how much expression, the two-layer pattern, the expressive toolbox and failure modes → `type-modes.md`.** Read it before any poster, post, flyer or cover.
 
 ### 2.1 Ten Rules of Functional Typography (after Chris Do / The Futur)
 

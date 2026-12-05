@@ -26,3 +26,6 @@ Use when the user has no design software, or wants a file they can open anywhere
 - Run `../../scripts/audit.js <file.html> <outprefix> <width> <height> [fullPage]` to screenshot and report font sizes, families, weights, minimum size, low-contrast text and horizontal overflow.
 - Known false positives: text over gradients/background images or pseudo-elements (the script reads the nearest solid background), and scaled SVG text. Verify those visually.
 - Look at the screenshot yourself before delivering.
+- **Check the fallback font too.** If the brand font is installed on your machine (or only loads in some environments), the render can look right while most viewers see the fallback. Temporarily force the fallback (e.g., `document.body.style.fontFamily = 'Nunito, sans-serif'`) and check wrapping, overflow and line breaks again.
+- **No Playwright?** Headless Chrome can screenshot at an exact size: `"<Chrome binary>" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=W,H --virtual-time-budget=4000 --screenshot=out.png file:///path/page.html`. Run the audit checks by executing the audit's in-page script in any browser you can drive.
+- **Sets and languages:** generate pages from one template and data (text per language), render them all, and review them side by side on one sheet.

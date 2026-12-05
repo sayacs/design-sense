@@ -8,7 +8,8 @@ Most "design skills" for AI target developers building web front-ends. Design Se
 - Makes the AI extract a proper brief, ask at most 3 questions, and never invent facts.
 - Enforces fundamentals: hierarchy, type scale, spacing, contrast (calculated), one icon style.
 - Requires one clear design idea — not "correct but generic".
-- Covers media specifics: social safe zones, print bleed/CMYK/resolution, slides.
+- Teaches the difference between functional and expressive typography: when type should disappear and when it should perform.
+- Covers media specifics: social safe zones, print bleed/CMYK/resolution, slides, email newsletters, marketplace images (Amazon A+ / Brand Story), and multi-language work.
 - Makes the AI render, audit and check before delivering.
 
 ## Evidence

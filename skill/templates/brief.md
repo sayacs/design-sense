@@ -14,6 +14,8 @@ The user may paste this. Any field can be left blank — fill blanks using the r
 **Audience:**        (who will see it, and where/how — phone, projector, street, print)
 **Goal:**            (what should the viewer do or feel? e.g., register, trust us, understand X)
 **Core message:**    (the ONE line or idea they must remember)
+**Fixed or scrolling:** (seen all at once — A4, poster, social image — or scrolled — web, email?)
+**Content structure:** (are the items equals, e.g. 3 products at the same level? Is one featured? Is it a sequence?)
 
 **Content (must include):**
 - Headline:

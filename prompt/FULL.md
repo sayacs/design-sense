@@ -89,7 +89,13 @@ Do not jump to picking colors or adding decoration. Answer these five questions 
 4. **Is this functional or expressive design?**
    - Functional (80–90% of cases): body text, interfaces, instructions, reports, tables — **legibility first**.
    - Expressive: posters, covers, brand key visuals — can be bolder, but **the main message must still be readable**.
-5. **What are the medium and size?** Screen (px / rem) or print (pt / mm, with bleed and safe area)?
+5. **What are the medium and size?** Screen (px / rem) or print (pt / mm, with bleed and safe area)? **Fixed or scrolling?** A fixed page (A4, poster, social image, slide) is seen all at once, so weight must balance across the whole page; a scrolling page (web, email) is seen one screen at a time. If the user's source is a document (e.g., an A4 .docx) and you plan another format, confirm first.
+6. **How do the items relate?** Read the user's draft for structure: items it treats the same way are equals. Name the relationship:
+   - *Parallel* (several products/offers/options at the same level) → same size, same structure, **same color treatment**; never promote one by accident through a bigger image, darker field or heavier position.
+   - *Hierarchical* → step size and color down by level. *Featured among equals* → raise one unit only if the brief says so. *Sequential* → a clear path. *Comparative* → aligned columns.
+   - *Umbrella + items* (campaign title over offers) → the frame must be lighter than the items it frames.
+7. **Write a content map** (format · primary · frame · support · relationship · where attention goes). **The visually heaviest area must hold the primary message**; in a promotion that is usually the offers, not the campaign name. Squint test: the first three things you see should match the map.
+8. **Check the requirements against the facts.** A requested claim that isn't true for the product (e.g., "wireless" on a wired product), counts that don't match (4 tiles, 3 products), a row copied from another brief, a reference that doesn't show what the brief says → don't design it in; flag it. Reference and competitor images show the *structure* wanted; never copy their look, wording or claims.
 
 > Laying things out before establishing a content hierarchy is the most common and most damaging mistake.
 
@@ -131,6 +137,10 @@ Rules:
 - Turning down secondary information (smaller, lighter, thinner) is often more effective than turning up the primary.
 - **Squint test**: squint at the design. Is the first thing you see the most important thing?
 
+**Contrast creates the order of reading** (after Chris Do / The Futur):
+- Give the design a clear **primary / secondary / tertiary read**: headline, supporting line, then details.
+- Build each step with *contrast*, not decoration: size, weight, density, color and white space. If two levels look alike, merge them or push them apart.
+
 ### 1.4 White Space (Negative Space)
 
 - White space is not wasted space. It is part of the design — it **groups, emphasizes, and lets the composition breathe**.
@@ -170,9 +180,26 @@ The rules in this file prevent mistakes. They do **not** create a good design on
 - **Expressive work should look expressive.** For posters, covers, and brand visuals, aim for more scale contrast (3–10×), more atmosphere, and one memorable focal image. Don't default to a plain, timid layout because it feels "safe".
 - Test: *Could this design belong to any other brand or event by swapping the text?* If yes, it has no idea yet.
 
+### 1.8 Match the Energy to the Audience and Occasion
+
+Restraint is a tool, not a default. Finance, legal, B2B → calm (restrained palette, generous space, classic type). Premium → calm and refined. Retail sale → high (strong scale contrast, confident accent, bold prices). Kids, family, festivals → high and playful (more colors each with a role, rounded or playful display type for headlines, illustration or shapes, movement). High energy is not chaos; calm is not timid. Check: would the audience recognize this as made for them and this occasion?
+
 ---
 
 ## 2. Typography
+
+### 2.0 Functional and Expressive Typography
+
+Every piece of type sits on a spectrum from **functional** (carries the message without being noticed; the book and information tradition of Warde and Bringhurst) to **expressive** (letters add meaning, mood or sound through scale, shape, position and rhythm; the tradition of Lissitzky, Weingart, Carson, Scher). "Expressive" means arrangement and contrast with an idea behind it, not a random display font.
+
+- **Decide how each text is met.** *Glance* (under 1–2 s: feed post, billboard) → one short expressive hit allowed, must still read instantly. *Scan* (flyer, menu, slide) → mostly functional with strong hierarchy. *Read* (body, captions) → functional only. *Use* (date, price, address, form, CTA) → strictly functional.
+- **Default: 80–90% functional, one expressive moment** that carries the idea. The longer the text and the more the reader must act on it, the more functional it must be.
+- **Two-layer pattern:** an expressive *hero layer* (event name, big word, number) plus a calm functional *information layer* (date, place, price, CTA, logo) aligned to one axis. The calm of the info layer is what makes the hero strong.
+- **Expressive toolbox** (pick one or two): extreme scale, weight contrast within one family, crop/bleed, stacking, tight/wide tracking, a deliberate mixed-style system, one rotation angle, overlap with image, type as shape, repetition as texture, shaped negative space.
+- **MUST** derive the expression from the content (what the word does, sounds or feels like); keep the expressive word recognizable in about 1 s at real size; render and test at real size and viewing distance.
+- **NEVER** stretch or squash letters (use real condensed/extended widths); never treat dates, prices, addresses, legal text or instructions expressively; never stack several tricks; never use expression as a substitute for an idea.
+- **Functional is not bland:** structure shows content, body text squints to an even gray, the same level always looks the same, familiar faces for reading (readers read best what they read most, per Zuzana Licko).
+- **Failure modes:** too functional = correct but forgettable, no entry point; too expressive = info hard to find, many tricks, distorted letterforms, trend effects unrelated to the content.
 
 ### 2.1 Ten Rules of Functional Typography (after Chris Do / The Futur)
 
@@ -341,10 +368,20 @@ Big number / cover  96–200px
 
 ## 5. Color
 
+### 5.0 Color Is Hierarchy
+
+- Color is the fastest attention signal. An area is heavier the more it contrasts in **value** with its surroundings, the larger its **area**, the higher its **saturation**, the **warmer** it is, and the more **isolated** it is.
+- **Put the heaviest color on the primary message. Equal content gets equal color. A frame (header band, title block) must be lighter than what it frames.**
+- **Area and proportion** (Itten's contrast of extension): strong colors need little area. A dark or saturated field over a third of a fixed page becomes the subject of the page, whatever it holds. On fixed formats prefer **one ground for the whole page** and put strong color inside the content units (prices, badges, buttons); full-width bands suit scrolling formats.
+- **Color fields group** (common region): a panel says "these belong together". Zone boundaries must match the content structure; for parallel items give every unit the same panel or none.
+- **Rhythm:** repeat the accent in each parallel unit; spread color so the eye travels; on fixed pages cover each half and compare weight.
+- **Color is relative** (Albers): judge colors in place at real size; small areas look darker and duller than large fields.
+- **Palette:** choose a harmony on purpose (monochromatic = calm and clearest hierarchy; analogous = harmonious; complementary = energy, one color leads; triadic/split = playful, one leads). Give every color a role (ground, text, accent, highlight). Brand palettes are a set to choose from, not to use up; light brand colors (yellow, cyan, pastels) rarely carry text on white.
+
 ### 5.1 Basics
 
 - **Get the hierarchy right in grayscale first, then add color.** If the hierarchy fails in black and white, color won't save it.
-- **60-30-10 rule**: dominant (background / neutrals) 60%, secondary 30%, accent 10%.
+- **60-30-10 rule**: dominant (background / neutrals) 60%, secondary 30%, accent 10% — read it as an attention budget.
 - Per design: **1 primary (brand/accent) color + a neutral gray scale + functional colors as needed** (success green, warning amber, error red, info blue).
 - Give the accent color **only to the most important elements** (primary button, key data, key word). Accent everywhere = no accent.
 - Keep **semantic consistency**: if red means error/danger, don't also use red as decoration.
@@ -384,6 +421,16 @@ Big number / cover  96–200px
 - Center: only for short headings, covers, single-focus posters, empty states. **Never mix left and center alignment in the same block.**
 - Right: numbers and prices in table columns, or deliberate editorial layouts.
 - Justified: only in wide columns with good hyphenation, mainly in print. Not on the web without `hyphens: auto`, and never in narrow columns.
+
+### 6.2b Start With Blocks, Then Add Detail (after Chris Do / The Futur)
+
+- At the sketch stage, treat elements as **abstract blocks** (color fields or outlines) and test where they sit and where the eye travels. A gentle "S"-shaped path through the layout is a good target.
+- **Subtract first**: remove elements, then unify type size and weight. Add detail and decoration only after the structure works.
+
+### 6.2c Optional Aid: a Fibonacci Grid
+
+- Use the sequence 1, 1, 2, 3, 5, 8, 13, 21 to divide the canvas into proportional areas and guide lines. Place **one anchor element first**, then relate the other elements to it by these proportions.
+- The grid is a tool, not a rule. Good layout comes from the relationships between elements; do not force elements onto a grid line if the result looks worse.
 
 ### 6.3 Images & Graphics
 
@@ -465,6 +512,13 @@ Licenses below were checked against the npm registry (Dec 2026). Always confirm 
 - State the library and style in your delivery note (e.g., "Icons: Lucide, line, 24px, 2px stroke").
 
 ---
+
+### 6.6 Sets, Languages, Email and Marketplaces
+
+- **Sets** (listing images, carousels, campaign sizes, language versions): write shared rules once (ground, motif, type, color roles, margins, logo, product scale and angle, variant order), build from one master, review side by side at real size.
+- **Languages:** design for the longest language (German/French/Spanish often 15–35% longer than English); non-breaking spaces for number + unit and standards ("85&nbsp;dB", "EN&nbsp;50332-2"); follow each language's number, quote, date and capitalization conventions; check the font has every character; translations are drafts until a native speaker reviews them.
+- **Email:** confirm it's really an email (a .docx may mean a fixed page); 600–640px, stacks on mobile; most readers see the **fallback font**, so check it; key info as live text, never only in images; alt text; dark mode; unsubscribe + address; lead with the offer, not a decorative header.
+- **Marketplaces (Amazon A+, Brand Story, listings):** keep platform overlay areas quiet; main image on pure white with the product only; A+ commonly forbids prices, promotions, reviews, competitor comparisons and unverifiable claims (check current guidelines); color variants parallel across all images.
 
 ## 7. The Most Common AI Design Mistakes (Avoid These)
 
@@ -561,6 +615,9 @@ Licenses below were checked against the npm registry (Dec 2026). Always confirm 
 
 **Context**
 - [ ] Readable in the target medium and size? (small phone screen, projection from the back of the room, print with bleed)
+- [ ] Energy fits the audience and occasion.
+- [ ] Checked in the fallback font; for languages, in the longest language; sets reviewed side by side.
+- [ ] Requested claims and counts checked against product facts; conflicts flagged.
 - [ ] Responsive layout has no overflow, overlap, or undersized tap targets on narrow screens?
 
 ---
