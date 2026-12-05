@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- `layout-spacing.md` §6.2d: equal units with unequal content (same sections, aligned across units, empty slots stay empty); §6.3: white-background product photos on tinted panels.
+- `typography.md` §3.3: choose and name the type scale before layout; list every size before delivery.
+- `tools/html-pdf.md`: layout techniques (CSS subgrid for aligned units, multiply blend, scale as variables). Synced into `prompt/FULL.md`. (From redoing the promotion test as a fixed A4 page.)
+- Consistency pass: `prompt/FULL.md` workflow and checklist brought in line with `SKILL.md` (content analysis, typographic mode, color as hierarchy, fallback font); `anti-patterns.md` gains an "Analysis & structure" group.
 - New media guides: `media/email.md` (newsletters: width, fallback fonts, images-off, dark mode, legal footer) and `media/ecommerce.md` (marketplace modules and overlay zones, main-image rules, A+ content restrictions, listing consistency, competitor references).
 - New `localization.md`: text expansion, non-breaking spaces, per-language typographic conventions, glyph coverage, text in images, translation review.
 - `content-analysis.md`: check requirements against product facts; how to use reference/competitor images; designing a set (§7).

@@ -341,6 +341,7 @@ Big number / cover  96–200px
 ### 3.3 Rules
 
 - **≤ 4–6 type sizes per composition.**
+- **Choose the scale before the layout and name each step's job** (e.g., 64 title · 36 price · 22 subhead · 16 body · 13 detail · 11 label). Every new text element takes an existing step. Sizes creep in one tweak at a time, so **list every size in use before delivery** and merge the strays.
 - Adjacent levels must differ **visibly** (at least ~1.2×). If two levels differ by only 1–2px, merge them or push them apart.
 - Hierarchy isn't only size: same size can be differentiated by **weight + color** (e.g., a 14px bold uppercase gray eyebrow label).
 - On the web, use `rem` so users can scale text; large headings can use fluid sizing, e.g. `font-size: clamp(2rem, 5vw, 4rem);`.
@@ -432,10 +433,21 @@ Big number / cover  96–200px
 - Use the sequence 1, 1, 2, 3, 5, 8, 13, 21 to divide the canvas into proportional areas and guide lines. Place **one anchor element first**, then relate the other elements to it by these proportions.
 - The grid is a tool, not a rule. Good layout comes from the relationships between elements; do not force elements onto a grid line if the result looks worse.
 
+### 6.2d Equal Units With Unequal Content
+
+Parallel items rarely have the same amount of content: one offer has two gifts, another has none; one product lists seven features, another five.
+
+- **Give every unit the same sections in the same order** (e.g., image, name, price, extras, features) and **align each section across the units**, so prices sit on one line and feature lists start on one line. The reader compares across, not down.
+- **A missing item leaves its slot empty or holds that unit's own note** (a condition, a remark). Never invent content to fill it, and never let the next section slide up.
+- **Keep items inside a section stacked naturally**; align the section starts, not every single line. Stretching boxes to equal height leaves odd holes inside them.
+- **Uneven remaining space goes to the bottom of the unit**, not between sections.
+- Align the key figure itself (the price numerals) across units, even when one unit has an extra label such as "Now only" above it.
+
 ### 6.3 Images & Graphics
 
 - Preserve aspect ratio; **never stretch or squash images**. Crop (`object-fit: cover`) instead.
 - Images in a set share the same aspect ratio, corner radius, and treatment.
+- **Product photos on a white background** placed on a tinted panel show a white box. Use a cut-out with transparency, keep the panel white, or blend the white away (in CSS: `mix-blend-mode: multiply`). Check the edges at real size.
 - Icons: see **Section 6.5** — one library, one style per design.
 - Keep illustration and photo styles consistent; don't mix multiple styles.
 
@@ -524,6 +536,15 @@ Licenses below were checked against the npm registry (Dec 2026). Always confirm 
 
 > These are the "rushed" mistakes AI models make most often. Read this before starting, and check against it again when finished.
 
+**Analysis & structure**
+- ❌ Designing for the wrong format (a banded, web-style layout for a fixed A4 page; an email when the user's draft was a page).
+- ❌ The campaign name or a header band as the heaviest area while the offers are the real message.
+- ❌ One of several equal items looking more important by accident (bigger image, darker panel, unique color, heavier position).
+- ❌ Equal units with misaligned sections, or filler invented to even them out.
+- ❌ Requested claims or counts designed in without checking them against the product facts.
+- ❌ Several expressive type tricks at once; dates, prices or CTAs treated as decoration; stretched letters.
+- ❌ Checked only in the brand font; the fallback font wraps or overflows.
+
 **Hierarchy & content**
 - ❌ Every element the same size and weight; no focal point.
 - ❌ Too many type sizes (7–8+), or adjacent sizes only 1–2px apart.
@@ -569,19 +590,25 @@ Licenses below were checked against the npm registry (Dec 2026). Always confirm 
 
 ## 8. Recommended Workflow
 
-1. **Understand the content**: audience, context, core message, information hierarchy (Section 0).
-2. **Find the idea**: one concept drawn from the content (Section 1.7).
+1. **Analyze the content**: audience, context, core message; confirm the format (fixed or scrolling); name how the items relate; write the content map (Section 0).
+2. **Find the idea**: one concept drawn from the content, at the energy the audience and occasion call for (Sections 1.7–1.8).
 3. **Set the frame**: canvas size, margins, grid, primary alignment axis.
-4. **Set the type system**: 1–2 typefaces, type scale, weights, line heights.
-5. **Lay out in grayscale first**: build the hierarchy with only grays, size, weight, and spacing.
-6. **Then add color**: primary, accent, functional colors — with restraint.
-7. **Finally add imagery and details**: photos, icons, minimal decoration.
-8. **Render and look**: actually render the design (open it in a browser, export a preview, or take a screenshot) at the target size — and for responsive work, at both desktop and mobile widths. Never deliver a design you haven't seen. Look for overlaps, overflow, clipped text, elements touching edges, and dead gaps.
-9. **Check**: go through the checklist below, fix issues, re-render, then deliver.
+4. **Decide the typographic mode**: is each text glanced at, scanned, read or used? Mostly functional, one expressive moment (Section 2.0).
+5. **Set the type system**: 1–2 typefaces, a named type scale, weights, line heights.
+6. **Lay out in grayscale first**: build the hierarchy with only grays, size, weight, and spacing.
+7. **Then add color as hierarchy**: heaviest color on the primary message, equal items equal, no zone outweighing what it frames (Section 5.0).
+8. **Add imagery and details**: photos, icons, minimal decoration.
+9. **Render and look**: actually render the design (open it in a browser, export a preview, or take a screenshot) at the target size — and for responsive work, at both desktop and mobile widths. Never deliver a design you haven't seen. Look for overlaps, overflow, clipped text, elements touching edges, and dead gaps. Check again in the fallback font and, for multi-language work, in the longest language.
+10. **Check**: go through the checklist below, fix issues, re-render, then deliver.
 
 ---
 
 ## 9. Pre-Delivery Checklist
+
+**Analysis**
+- [ ] Format matches what the user expects (fixed page vs. scrolling)? Content map written and visible in the squint test?
+- [ ] Equal items look equal (same size, structure, color; sections aligned across units)? Color weight follows the hierarchy?
+- [ ] At most one expressive idea, explained by the content; all information text functional and legible at real size?
 
 **Hierarchy**
 - [ ] Is there one clear design idea that comes from the content? Would it still feel specific if you swapped in another brand's text? (If yes, it's generic.)
@@ -590,7 +617,7 @@ Licenses below were checked against the npm registry (Dec 2026). Always confirm 
 - [ ] Can any element be removed without losing information?
 
 **Typography**
-- [ ] ≤ 2 typefaces, ≤ 4–6 sizes, all from one consistent scale?
+- [ ] ≤ 2 typefaces, ≤ 4–6 sizes, all from one consistent scale? (List the sizes actually used.)
 - [ ] 2 weights (3 at most), each at least 200 apart — e.g., no 600 next to 700?
 - [ ] Body text large enough (screen ≥ 16px; slides ≥ 24px)?
 - [ ] Line length appropriate (45–75 characters)?

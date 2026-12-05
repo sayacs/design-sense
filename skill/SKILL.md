@@ -92,11 +92,11 @@ Rules can be broken — but only on purpose, for the idea, and noted in the deli
 ## 6. Pre-delivery checklist
 
 - [ ] Format matches what the user expects (fixed page vs. scrolling); content map written and visible in the squint test.
-- [ ] Equal items look equal; color weight follows the hierarchy (grayscale check).
+- [ ] Equal items look equal, with sections aligned across units; color weight follows the hierarchy (grayscale check).
 - [ ] One clear idea from the content; would still feel specific with another brand's text? (If not — generic.)
 - [ ] First thing seen = most important info; 2–3 distinct levels.
 - [ ] At most one expressive idea, explained by the content; all information text functional and legible at real size.
-- [ ] Fonts ≤ 2, sizes ≤ 4–6 from one scale, weights 2 (3 max), no 600 next to 700.
+- [ ] Fonts ≤ 2, sizes ≤ 4–6 from one scale (list the sizes actually used), weights 2 (3 max), no 600 next to 700.
 - [ ] Body size, line length and line height within range for the medium.
 - [ ] Everything aligns to something; one primary axis; spacing on the grid.
 - [ ] Margins/safe area respected; no dead holes; nothing clipped or overflowing.

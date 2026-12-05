@@ -8,6 +8,12 @@ Use when the user has no design software, or wants a file they can open anywhere
 - Fonts: free fonts (e.g., Google Fonts). For offline/print reliability, download the font file and load it with `@font-face`. Check the license before using any font commercially.
 - Icons: inline SVG from one library (see `../icons.md`). Don't hotlink from CDNs in final deliverables.
 
+## Layout techniques
+
+- **Equal units with unequal content** (`../layout-spacing.md` §6.2d): put the units in one CSS grid and let each unit use `grid-template-rows: subgrid` spanning the section rows, so sections align across units. Use `align-self: end` on a row whose key figure must line up.
+- **White-background product photos on a tinted panel:** `mix-blend-mode: multiply` on the image removes the white box. It also darkens very light product areas slightly, so compare with the original; for final print art prefer a real cut-out.
+- **Type sizes:** define the scale once as CSS variables and use only those; before delivery, list the sizes actually rendered (the audit script reports them).
+
 ## Social / screen graphics
 
 - Make the canvas a fixed-size element at the exact pixel size (e.g., `width:1080px; height:1350px`), `body{margin:0}`.

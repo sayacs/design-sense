@@ -6,6 +6,15 @@ Read before starting and again before delivering. Every item here has been obser
 
 > These are the "rushed" mistakes AI models make most often. Read this before starting, and check against it again when finished.
 
+**Analysis & structure**
+- ❌ Designing for the wrong format (a banded, web-style layout for a fixed A4 page; an email when the user's draft was a page).
+- ❌ The campaign name or a header band as the heaviest area while the offers are the real message.
+- ❌ One of several equal items looking more important by accident (bigger image, darker panel, unique color, heavier position).
+- ❌ Equal units with misaligned sections, or filler invented to even them out.
+- ❌ Requested claims or counts designed in without checking them against the product facts.
+- ❌ Several expressive type tricks at once; dates, prices or CTAs treated as decoration; stretched letters.
+- ❌ Checked only in the brand font; the fallback font wraps or overflows.
+
 **Hierarchy & content**
 - ❌ Every element the same size and weight; no focal point.
 - ❌ Too many type sizes (7–8+), or adjacent sizes only 1–2px apart.

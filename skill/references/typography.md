@@ -151,6 +151,7 @@ Big number / cover  96–200px
 ### 3.3 Rules
 
 - **≤ 4–6 type sizes per composition.**
+- **Choose the scale before the layout and name each step's job** (e.g., 64 title · 36 price · 22 subhead · 16 body · 13 detail · 11 label). Every new text element takes an existing step. Sizes creep in one tweak at a time, so **list every size in use before delivery** and merge the strays.
 - Adjacent levels must differ **visibly** (at least ~1.2×). If two levels differ by only 1–2px, merge them or push them apart.
 - Hierarchy isn't only size: same size can be differentiated by **weight + color** (e.g., a 14px bold uppercase gray eyebrow label).
 - On the web, use `rem` so users can scale text; large headings can use fluid sizing, e.g. `font-size: clamp(2rem, 5vw, 4rem);`.

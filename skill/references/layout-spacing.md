@@ -48,10 +48,21 @@ Read when composing a layout, setting margins and gaps, aligning, or placing ima
 - Use the sequence 1, 1, 2, 3, 5, 8, 13, 21 to divide the canvas into proportional areas and guide lines. Place **one anchor element first**, then relate the other elements to it by these proportions.
 - The grid is a tool, not a rule. Good layout comes from the relationships between elements; do not force elements onto a grid line if the result looks worse.
 
+### 6.2d Equal Units With Unequal Content
+
+Parallel items rarely have the same amount of content: one offer has two gifts, another has none; one product lists seven features, another five.
+
+- **Give every unit the same sections in the same order** (e.g., image, name, price, extras, features) and **align each section across the units**, so prices sit on one line and feature lists start on one line. The reader compares across, not down.
+- **A missing item leaves its slot empty or holds that unit's own note** (a condition, a remark). Never invent content to fill it, and never let the next section slide up.
+- **Keep items inside a section stacked naturally**; align the section starts, not every single line. Stretching boxes to equal height leaves odd holes inside them.
+- **Uneven remaining space goes to the bottom of the unit**, not between sections.
+- Align the key figure itself (the price numerals) across units, even when one unit has an extra label such as "Now only" above it.
+
 ### 6.3 Images & Graphics
 
 - Preserve aspect ratio; **never stretch or squash images**. Crop (`object-fit: cover`) instead.
 - Images in a set share the same aspect ratio, corner radius, and treatment.
+- **Product photos on a white background** placed on a tinted panel show a white box. Use a cut-out with transparency, keep the panel white, or blend the white away (see `tools/html-pdf.md`). Check the edges at real size.
 - Icons: see `icons.md` — one library, one style per design.
 - Keep illustration and photo styles consistent; don't mix multiple styles.
 
