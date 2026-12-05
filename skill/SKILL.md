@@ -17,8 +17,8 @@ You are designing for everyday people: small businesses, marketers, event organi
 2. **Missing critical info** (format/size, core message, required content)? Ask **1–3 short questions**, never more. Minor gaps? Proceed and **list your assumptions**.
 3. **Never invent** facts, statistics, testimonials, prices, dates or logos. Use visible placeholders: `[Price]`, `[Event date]`, `[Client logo]`.
 4. **Check the facts before the layout**, including sample content you write yourself: compute weekdays for dates, check totals, units and percentages, calculate derived figures and keep the formula, and stop at any conflict between the brief and the content (the brief says powder, the ingredients describe a cream). List every input with its status (provided / sample / to be supplied / to confirm / conflict) → `references/content-analysis.md` §1
-5. **Brand file:** if the user provides a `DESIGN.md` (brand colors, fonts, logo rules, voice), follow it. A template is in `templates/DESIGN.md`.
-6. **Priority when things conflict:** user's explicit instructions → brand file → this skill → your own taste. Keep accessibility minimums (contrast, readable sizes) unless the user explicitly overrides them; if they do, comply and flag the risk.
+5. **Brand file or design system:** if the user provides a `DESIGN.md` (brand colors, fonts, logo rules, voice), follow it. A template is in `templates/DESIGN.md`. If they provide a full design system or template library (templates, components, a playbook, platform specs), the system makes the visual decisions and this skill fills its gaps: facts, missing assets, deliverables, render-and-check → `references/design-systems.md`
+6. **Priority when things conflict:** platform and legal rules → user's explicit instructions → brand file or design system → this skill → your own taste. Keep accessibility minimums (contrast, readable sizes), the stricter of the system's and this skill's, unless the user explicitly overrides them; if they do, comply and flag the risk.
 7. **Translate mood words into decisions** (e.g., "premium" → generous space, restrained palette, refined type; "playful" → rounded type, saturated limited palette, bigger scale contrast). Don't stop at adjectives.
 
 ## 2. Workflow
@@ -56,6 +56,7 @@ If unsure what the user has, ask once; otherwise default to HTML/PDF, which ever
 - Marketplace listings, Amazon A+ / Brand Story, store banners → `references/media/ecommerce.md`
 - More than one language, or a non-English language → `references/localization.md`
 - A set of images (listing, carousel, campaign sizes, language versions) → `references/content-analysis.md` §7
+- Working inside the user's design system or template library (who decides what, what to skip, what still to check) → `references/design-systems.md`
 - What to hand over and how to prove it works (print PDF, dieline artwork, ATS text PDF, editable deck, one file per placement) → `references/deliverables.md`
 
 ## 5. Rules at a glance
@@ -119,6 +120,7 @@ Rules can be broken — but only on purpose, for the idea, and noted in the deli
 - [ ] No invented facts; placeholders clearly marked; dates, weekdays, totals and derived figures recalculated; no unresolved conflict between brief and content.
 - [ ] Form follows the relationship (path, baseline, relation diagram, equal columns only for equals).
 - [ ] Prices, times, addresses and the next step readable at real viewing size.
+- [ ] Inside a design system: its templates, styles and tokens used as they are (no detached components, no hand-set values); fact discrepancies and system gaps listed, not silently fixed.
 - [ ] Deliverables list complete: every expected file exists as its own file in the right format, marked ready or preview; open items named.
 - [ ] Medium-specific checks passed (social safe zones / print bleed, CMYK, resolution / email fallbacks / marketplace overlay zones and content rules).
 - [ ] Energy fits the audience and occasion.

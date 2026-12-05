@@ -3,6 +3,8 @@
 Read for product listing images, Amazon A+ / Brand Story modules, online store banners and product cards.
 
 > **Marketplace rules change and differ by marketplace and region.** The points below are common working knowledge (last reviewed Dec 2026). Before delivering, check the marketplace's current guidelines (e.g., Amazon Seller Central) for exact sizes and content rules, and say so in the delivery note.
+>
+> **If the user supplies their own platform specification or listing design system, it replaces this file** for sizes, slot plans and what the main image may carry (some marketplaces allow selling points or promotion badges on the first image). Use this file only for what theirs doesn't cover, and follow `../design-systems.md`.
 
 ## Read the module, not just the size
 

@@ -22,11 +22,13 @@ The user will usually describe the design in natural language. This file gives y
    - If the gaps are minor, or the user wants speed, proceed and **state your assumptions in one short list** (e.g., "Assumed: 1080×1080, dark theme, Inter").
    - Never invent facts, statistics, testimonials, or logos to fill space. Use clearly marked placeholders instead (e.g., `[Client logo]`, `[Price]`).
 3. **Priority order when things conflict:**
-   1. The user's explicit instructions
-   2. Brand guidelines the user provides
-   3. This file's rules
-   4. Your own taste
-   - Accessibility minimums (Section 5.2 contrast, readable sizes) should be kept unless the user explicitly overrides them. If an instruction would break them, comply but **briefly flag the risk**.
+   1. Platform, legal and safety rules
+   2. The user's explicit instructions
+   3. Brand guidelines or the design system the user provides
+   4. This file's rules
+   5. Your own taste
+   - Accessibility minimums (Section 5.2 contrast, readable sizes) should be kept, using the stricter of the brand system's and this file's, unless the user explicitly overrides them. If an instruction would break them, comply but **briefly flag the risk**.
+   - If the user provides a full design system or template library, it makes the visual decisions and this file fills the gaps (Section 11).
 4. **Translate style words into concrete decisions.** A mood is not a design. Turn adjectives into type, color, spacing, and composition choices. Examples:
    - "Premium / luxury" → generous white space, restrained palette (black, off-white, one metallic or deep accent), refined serif or light-weight geometric sans with wide tracking on small caps, few elements.
    - "Playful" → rounded or bold sans, saturated but limited palette, larger type contrast, asymmetric layout, friendly illustration.
@@ -568,7 +570,7 @@ Licenses below were checked against the npm registry (Dec 2026). Always confirm 
 - **Sets** (listing images, carousels, campaign sizes, language versions): write shared rules once (ground, motif, type, color roles, margins, logo, product scale and angle, variant order), build from one master, review side by side at real size.
 - **Languages:** design for the longest language (German/French/Spanish often 15–35% longer than English); non-breaking spaces for number + unit and standards ("85&nbsp;dB", "EN&nbsp;50332-2"); follow each language's number, quote, date and capitalization conventions; check the font has every character; translations are drafts until a native speaker reviews them.
 - **Email:** confirm it's really an email (a .docx may mean a fixed page); 600–640px, stacks on mobile; most readers see the **fallback font**, so check it; key info as live text, never only in images; alt text; dark mode; unsubscribe + address; lead with the offer, not a decorative header.
-- **Marketplaces (Amazon A+, Brand Story, listings):** keep platform overlay areas quiet; main image on pure white with the product only; A+ commonly forbids prices, promotions, reviews, competitor comparisons and unverifiable claims (check current guidelines); color variants parallel across all images.
+- **Marketplaces (Amazon A+, Brand Story, listings):** keep platform overlay areas quiet; main image on pure white with the product only; A+ commonly forbids prices, promotions, reviews, competitor comparisons and unverifiable claims (check current guidelines); color variants parallel across all images. If the user supplies their own platform specification or listing design system, it replaces these defaults (some marketplaces allow selling points or promotion badges on the first image).
 
 ### 6.7 Figures and claims (also for infographics, reports and posts with numbers)
 
@@ -760,6 +762,19 @@ One row per file the client expects, written at the start and updated at the end
 #### 3. Delivery note additions
 
 Add to the delivery note: the deliverables list (or a summary: "6 of 6 files ready; 2 are previews pending print proof"), every open item with who needs to supply it, and anything marked *pending verification*.
+
+---
+
+## 11. Working Inside a Design System or Template Library
+
+When the user supplies a design system, template library, brand book with layouts, AI playbook or platform specification, most visual decisions are already made. Follow them, fill the gaps, and check the result.
+
+- **Priority:** platform, legal and safety rules (including the system's compliance rules) → the brief for this job → the design system → this file → your taste. Readability floors: the stricter of the system's and this file's. Where the system decides, its rule wins even where this file would choose differently; note disagreements as feedback, don't "improve" them inside a job. If the system contradicts itself or looks out of date, flag it, follow the stricter reading and continue.
+- **The system decides:** which images or pages exist and what each does, template choice and how variations are made, layout, grid, safe and overlay zones, type styles, colour tokens, radii, icons, components, naming and export. Use them as they are: no detached components, hand-set colours or sizes outside the scale.
+- **Skip what the system replaces:** no three thumbnails and no new idea per image (the slot's job is the idea); composition rules apply only when making a new template or when a template visibly fails with this content.
+- **Content doesn't fit:** choose another template or shorten the copy (say what you cut). Never shrink type below the system's minimum. If no template fits, say so and propose one through the system's own process.
+- **Still yours:** check the facts (copy the brief as written and list every discrepancy; never correct a fact silently); missing assets make the image a *preview*, and no placeholder is exported as final; test the real copy at real length and in the longest language; export and look at each image at real display size with the system's guide layer on; keep the deliverables list with template, style and state per file; a new template gets the whole of this file.
+- **Delivery note:** the system and version used; template, style and state per file; facts to confirm and missing assets; departures and why; gaps in the system you had to fill.
 
 ---
 
