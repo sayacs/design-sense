@@ -5,12 +5,13 @@
 Most "design skills" for AI target developers building web front-ends. Design Sense is for small businesses, marketers, event organizers and anyone who needs a post, flyer, poster, card or deck — produced by an AI as HTML/PDF/PNG, or in Figma, Illustrator or Affinity when available.
 
 ## What it does
-- Makes the AI extract a proper brief, ask at most 3 questions, and never invent facts.
+- Makes the AI extract a proper brief, ask at most 3 questions, never invent facts, and check dates, totals and derived figures by calculation.
+- Makes the AI choose the layout from how the content relates (steps, comparisons, causes, equals) and list every deliverable with proof that it works.
 - Enforces fundamentals: hierarchy, type scale, spacing, contrast (calculated), one icon style.
 - Requires one clear design idea — not "correct but generic".
 - Teaches the difference between functional and expressive typography: when type should disappear and when it should perform.
 - Covers media specifics: social safe zones, print bleed/CMYK/resolution, slides, email newsletters, marketplace images (Amazon A+ / Brand Story), and multi-language work.
-- Makes the AI render, audit and check before delivering.
+- Makes the AI render, audit and check before delivering, starting with the faults AI drafts make most often: dead space, overflow, decoration crossing text and bad line breaks, and re-check after every fix.
 
 ## Evidence
 Same brief, same model, fresh agents — with and without the foundation. See `examples/`.

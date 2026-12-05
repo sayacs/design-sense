@@ -93,9 +93,12 @@ Do not jump to picking colors or adding decoration. Answer these five questions 
 6. **How do the items relate?** Read the user's draft for structure: items it treats the same way are equals. Name the relationship:
    - *Parallel* (several products/offers/options at the same level) → same size, same structure, **same color treatment**; never promote one by accident through a bigger image, darker field or heavier position.
    - *Hierarchical* → step size and color down by level. *Featured among equals* → raise one unit only if the brief says so. *Sequential* → a clear path. *Comparative* → aligned columns.
-   - *Umbrella + items* (campaign title over offers) → the frame must be lighter than the items it frames.
+   - *Umbrella + items* (campaign title over offers) → the frame must be lighter than the items it frames. *Causal* (problem → solution, cause → effect) → a relation diagram. *Quantities compared* → a chart on a common baseline.
+   - **Choose the form from the relationship, not from habit:** steps get a path, comparisons a common baseline, causes a relation diagram; only parallel items get equal columns. A big title over three or four equal columns is the most overused AI layout. For creative-led work, sketch three small grayscale compositions from different starting points (the product's shape, the content's structure, a scene) and pick the one where the primary message reads first, the assets fit and the result is specific to this brief.
 7. **Write a content map** (format · primary · frame · support · relationship · where attention goes). **The visually heaviest area must hold the primary message**; in a promotion that is usually the offers, not the campaign name. Squint test: the first three things you see should match the map.
 8. **Check the requirements against the facts.** A requested claim that isn't true for the product (e.g., "wireless" on a wired product), counts that don't match (4 tiles, 3 products), a row copied from another brief, a reference that doesn't show what the brief says → don't design it in; flag it. Reference and competitor images show the *structure* wanted; never copy their look, wording or claims.
+9. **Check the facts against each other, the calendar and arithmetic** — including sample content you write yourself. Compute the weekday of every date; check times, time zones and order; totals add up; percentages vs. percentage points; currency and units. Calculate derived figures and keep the formula and rounding (a threshold counted in whole uses takes the first whole number that reaches it: 9.06 → 10). If the brief names one thing and the content describes another (a "powder" label with cream ingredients), stop and ask or flag it. Unverifiable or unapproved values stay as placeholders and the piece is marked *pending verification*. Fix facts before type and composition.
+10. **List the inputs and the deliverables.** Mark each input *provided / sample is fine / to be supplied / to confirm / conflict*, and write the deliverables list: every file the client expects, its size and format (Section 10).
 
 > Laying things out before establishing a content hierarchy is the most common and most damaging mistake.
 
@@ -210,6 +213,7 @@ Every piece of type sits on a spectrum from **functional** (carries the message 
    - If you pair two, they must **contrast clearly** (e.g., serif + sans). Never mix two similar sans serifs.
 3. **Skip a weight**: Light with Bold, Regular with Bold/Black, Medium with Extra Bold. **Not Regular with Medium** — the difference is too small and reads as an error.
    - **Limit a design to 2 weights** (e.g., 400 + 700), 3 at most. If you use a third, it must be at least two steps from its neighbors too (e.g., 300 / 500 / 800 — not 400 / 600 / 700, where 600 and 700 are indistinguishable).
+   - **Judge weights by eye, at real size.** The numbers are a guide within one family. Across two families, "600" in one may look heavier than "700" in the other: compare the actual stroke thickness and make sure each level reads as a deliberate step.
    - Before delivering, list every `font-weight` value actually used. Remove any that sit only one step (100) from another weight in use.
 4. **Double the point size**: put real distance between headline and body. E.g., body 15, headline 30. For drama, go 3×, 4×, or more.
 5. **Align to one axis**: see 1.5.
@@ -266,6 +270,16 @@ Every piece of type sits on a spectrum from **functional** (carries the message 
   - Always provide a fallback stack: `font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;`
   - Use real typographic characters: curly quotes (“ ” ‘ ’) and apostrophes, en dash (–) for ranges, em dash (—) for breaks, ellipsis (…), × for dimensions.
   - Use **tabular figures** for numbers in tables (`font-variant-numeric: tabular-nums`) so columns align.
+
+### 2.5b Line Breaks in Short Text
+
+Headlines, taglines, labels and contact lines are read as whole phrases, so where they break matters as much as their size.
+
+- **Break headlines by sense, by hand:** each line is a complete phrase ("Cold for 24 hours. / Hot for 12."), never "Cold for 24 / hours. Hot / for 12.". Never split a name, a claim or a number from its unit.
+- **Short facts never wrap:** phone numbers, prices, dates, times, web addresses, sizes ("1 serving · 10 g"). Keep each on one line (in HTML, `white-space: nowrap` or non-breaking spaces) and give it the room it needs.
+- **No one-word last line** in headlines, taglines and short paragraphs: re-break, adjust the measure, or rewrite.
+- **No automatic hyphenation** in headlines, names and product names.
+- **Check the breaks again** after every size change and in the fallback font: a fix elsewhere often moves them.
 
 ### 2.6 Recommended Typefaces
 
@@ -443,6 +457,26 @@ Parallel items rarely have the same amount of content: one offer has two gifts, 
 - **Uneven remaining space goes to the bottom of the unit**, not between sections.
 - Align the key figure itself (the price numerals) across units, even when one unit has an extra label such as "Now only" above it.
 
+### 6.2e Fill the Canvas, and Measure Before You Commit
+
+On a fixed canvas (post, poster, flyer, page, slide, label, card) the most common first-draft fault is not too much content but too little: type set too small, a top-heavy page, an empty band between groups. The next most common is the opposite: a headline or page sized by eye that runs past the edge. (In a test of 100 real client briefs, 37 of about 106 first-draft faults were dead space and 11 were overflow or text against the edge.)
+
+- **Size from the canvas, not from habit.** Start with the primary element at a size that uses the space (a headline across most of the content width, a key number readable from the stated viewing distance), then size the rest from it.
+- **Measure, then decide.** After rendering, read the real sizes (in HTML, `getBoundingClientRect()`; in design software, the object's bounds): does the longest headline line fit inside the margins, and does the content end where it should?
+- **Full-page documents** (résumés, letters, menus, newsletters, text-heavy flyers): the content should end close to the bottom margin. Past the page = overflow: cut or tighten spacing first, shrink type last and never below the medium's minimum. Ending well short (roughly the last fifth of the page empty) = too sparse: enlarge type and spacing, or add the content the brief asked for. Never invent filler.
+- **Large empty space is fine only on purpose.** Space with a shape and a job (it frames the focal point) is design; a gap that is just where the content ran out is dead space. Give it to the primary element (make it bigger) or close it up.
+- **Where spare space goes:** to the primary element first, then between groups (never inside them), then the bottom margin. Spread evenly, it makes everything float.
+- **Pin the ends.** Build fixed pages as a vertical stack with the footer pushed to the bottom (in CSS: a flex column, `margin-top: auto` on the footer), so leftover space lands in one chosen place instead of at the bottom by accident.
+- **Re-lay out for every ratio.** A 1:1 layout stretched into 9:16 leaves a hole; move and resize the blocks for each format.
+- **Every fix is a new draft.** Changing one size, line or block moves everything after it. Re-render and re-check the whole canvas after each fix, not just the spot you changed: enlarging a headline to fill space is the most common way to create a new overflow.
+
+### 6.2f Decoration Below, Idea Visible
+
+- **Decoration never crosses text.** Shapes, rules, rings, arcs, big background numerals and illustrations sit on a layer below the content (in CSS: the decoration at a lower `z-index`, the content `position: relative` above it) and are placed so no part of them runs through a word. Outline-only shapes and SVG lines are the usual offenders, and are easy for automated checks to miss: look at the render.
+- **Text never straddles the edge of a shape.** A word half on a colored shape and half off it loses contrast on one side. Keep the text fully on or fully off.
+- **Re-check positions after any shared style change.** A general rule (e.g., "every child is `position: relative`") can silently override a decoration's absolute position and drop it into the text flow.
+- **The idea must be visible in the result.** If the plan says "a lit window under the title" or "a heartbeat line through the numbers", confirm in the render that it is there, uncovered, and large enough to read at real size. A planned idea that ends up hidden counts as no idea.
+
 ### 6.3 Images & Graphics
 
 - Preserve aspect ratio; **never stretch or squash images**. Crop (`object-fit: cover`) instead.
@@ -536,7 +570,24 @@ Licenses below were checked against the npm registry (Dec 2026). Always confirm 
 
 > These are the "rushed" mistakes AI models make most often. Read this before starting, and check against it again when finished.
 
+**Execution** (the most frequent first-draft faults in a test of 100 real client briefs)
+- ❌ Content set too small for the canvas: a top-heavy page, an empty band between heading and list, a menu filling half the page.
+- ❌ A headline or page sized by eye that runs past the edge or off the page, often right after a "fix" that enlarged it.
+- ❌ Decorative shapes (arcs, rings, outlines, big numerals, SVG lines) running through text, or covering the idea itself.
+- ❌ Text half on and half off a colored shape.
+- ❌ A shared style rule silently overriding a decoration's position.
+- ❌ Headlines broken mid-phrase; phone numbers, prices and web addresses wrapped; one-word last lines; hyphenated product names.
+- ❌ An idea named in the plan but missing or hidden in the render.
+- ❌ Fixing one spot without re-rendering and re-checking the rest.
+
+**Facts & deliverables**
+- ❌ A date whose weekday is wrong, totals that don't add up, a payback or saving rounded the wrong way — including in sample content the AI wrote itself.
+- ❌ A conflict between the brief and the content (product type, size, count) resolved silently instead of flagged.
+- ❌ A contact sheet delivered in place of separate files; a PNG where the brief needed an editable deck, a text PDF or print artwork; a preview called ready.
+
 **Analysis & structure**
+- ❌ A big title over three or four equal columns used for steps, causes or comparisons.
+- ❌ Must-read secondary info (price, time slot, address, sample size, next step) squeezed into a footer.
 - ❌ Designing for the wrong format (a banded, web-style layout for a fixed A4 page; an email when the user's draft was a page).
 - ❌ The campaign name or a header band as the heaviest area while the offers are the real message.
 - ❌ One of several equal items looking more important by accident (bigger image, darker panel, unique color, heavier position).
@@ -595,11 +646,11 @@ Licenses below were checked against the npm registry (Dec 2026). Always confirm 
 3. **Set the frame**: canvas size, margins, grid, primary alignment axis.
 4. **Decide the typographic mode**: is each text glanced at, scanned, read or used? Mostly functional, one expressive moment (Section 2.0).
 5. **Set the type system**: 1–2 typefaces, a named type scale, weights, line heights.
-6. **Lay out in grayscale first**: build the hierarchy with only grays, size, weight, and spacing.
+6. **Lay out in grayscale first**: build the hierarchy with only grays, size, weight, and spacing. On a fixed canvas, size the content from the canvas so it fills it on purpose, and keep decoration on a layer below the text (Sections 6.2e–6.2f).
 7. **Then add color as hierarchy**: heaviest color on the primary message, equal items equal, no zone outweighing what it frames (Section 5.0).
 8. **Add imagery and details**: photos, icons, minimal decoration.
-9. **Render and look**: actually render the design (open it in a browser, export a preview, or take a screenshot) at the target size — and for responsive work, at both desktop and mobile widths. Never deliver a design you haven't seen. Look for overlaps, overflow, clipped text, elements touching edges, and dead gaps. Check again in the fallback font and, for multi-language work, in the longest language.
-10. **Check**: go through the checklist below, fix issues, re-render, then deliver.
+9. **Render and look**: actually render the design (open it in a browser, export a preview, or take a screenshot) at the target size — and for responsive work, at both desktop and mobile widths. Never deliver a design you haven't seen. Look first for the faults that occur most often: dead space or content set too small, text past the edge, decoration crossing text, bad line breaks, the idea hidden; then overlaps, clipped text and elements touching edges. Measure: does the longest line fit, and does a full page end near the bottom margin? Check again in the fallback font and, for multi-language work, in the longest language.
+10. **Check**: go through the checklist below and fix issues. **Re-render and re-check the whole design after every fix** (fixes cause new faults, most often an enlarged headline that now overflows), then deliver.
 
 ---
 
@@ -609,6 +660,10 @@ Licenses below were checked against the npm registry (Dec 2026). Always confirm 
 - [ ] Format matches what the user expects (fixed page vs. scrolling)? Content map written and visible in the squint test?
 - [ ] Equal items look equal (same size, structure, color; sections aligned across units)? Color weight follows the hierarchy?
 - [ ] At most one expressive idea, explained by the content; all information text functional and legible at real size?
+- [ ] Dates, weekdays, totals and derived figures recalculated (sample content too)? No unresolved conflict between brief and content?
+- [ ] Form follows the relationship (path, common baseline, relation diagram; equal columns only for equals)?
+- [ ] Prices, times, addresses and the next step readable at the real viewing size?
+- [ ] Deliverables list complete: every expected file exists on its own, in the right format, marked ready or preview; open items named (Section 10)?
 
 **Hierarchy**
 - [ ] Is there one clear design idea that comes from the content? Would it still feel specific if you swapped in another brand's text? (If yes, it's generic.)
@@ -618,7 +673,7 @@ Licenses below were checked against the npm registry (Dec 2026). Always confirm 
 
 **Typography**
 - [ ] ≤ 2 typefaces, ≤ 4–6 sizes, all from one consistent scale? (List the sizes actually used.)
-- [ ] 2 weights (3 at most), each at least 200 apart — e.g., no 600 next to 700?
+- [ ] 2 weights (3 at most) that look clearly different at real size — within one family usually at least 200 apart (no 600 next to 700); across two families, compare the actual strokes, not the numbers?
 - [ ] Body text large enough (screen ≥ 16px; slides ≥ 24px)?
 - [ ] Line length appropriate (45–75 characters)?
 - [ ] Line height appropriate (body 1.4–1.6, headings tighter)?
@@ -629,6 +684,10 @@ Licenses below were checked against the npm registry (Dec 2026). Always confirm 
 - [ ] Spacing on a 4/8 grid, with within-group spacing < between-group spacing?
 - [ ] Generous margins; nothing crammed into corners or against edges?
 - [ ] No shapeless empty holes — every large gap has a purpose?
+- [ ] Canvas used on purpose: content not set too small, no top-heavy layout or empty band; full pages end near the bottom margin without overflowing?
+- [ ] Decoration below the content, crossing no text; no text half on, half off a shape; the planned idea visible and uncovered?
+- [ ] Headlines broken by sense; no phone number, price, date or web address wrapped; no one-word last lines; no automatic hyphens in names?
+- [ ] Re-rendered and re-checked after the last fix?
 
 **Color**
 - [ ] Every text/background pair calculated: ≥ 4.5:1 for all small text — including badges, counters, labels, captions, and text on colored fills — and ≥ 3:1 for large text and UI elements?
@@ -646,6 +705,45 @@ Licenses below were checked against the npm registry (Dec 2026). Always confirm 
 - [ ] Checked in the fallback font; for languages, in the longest language; sets reviewed side by side.
 - [ ] Requested claims and counts checked against product facts; conflicts flagged.
 - [ ] Responsive layout has no overflow, overlap, or undersized tap targets on narrow screens?
+
+---
+
+## 10. Deliverables — What You Hand Over, and How You Show It Works
+
+A rendered PNG proves that a design exists, not that the client got what they asked for.
+
+#### 1. Keep a deliverables list
+
+One row per file the client expects, written at the start and updated at the end:
+
+| Field | Example |
+|---|---|
+| ID and file name | `panel-03-schedule.png` |
+| Size and format | 320 × 100 px PNG · A4 PDF with 3 mm bleed · 16:9 editable deck |
+| State | **preview** (for review only) · **ready** (can be published or printed as is) · **missing** |
+| Content source | client copy / sample content / placeholder (and what is still to be supplied) |
+| Checked in | browser at 100% · phone preview · PDF text extraction · print proof |
+| Open items | "photo to come", "dieline from printer needed", "legal text to approve" |
+
+- **Compare expected with produced, file by file.** One contact sheet with four panels on it is not four panel files. A set of four slides drawn as images is not an editable deck.
+- **Say the state plainly.** A flyer exported from a browser is a *preview* for print until it has bleed, the right colour handling and a proof; say so in the delivery note.
+- **Keep the last render and the audit output** with the files, so anyone can re-check them.
+
+#### 2. What counts as proof, by kind of work
+
+| Kind of work | Design for | Proof before calling it ready |
+|---|---|---|
+| Posters, flyers, menus, print | Real size and typical viewing distance; dates, addresses and offer terms read at real size. Menus: dish names, prices, allergy note, currency. | Print PDF at trim size with bleed and crop marks if needed, fonts embedded, images at enough resolution for the size; colour conversion noted (Section 6.6). Otherwise label it *preview*. |
+| Packaging, labels, apparel | Work back from the supplier's dieline, printable area or garment print spec: panels, front face, seams, curvature, seals, bleed. Regulatory text, warnings, batch, dates and barcodes come from an approved source. | Artwork placed on the actual dieline, with the dieline and any technical layers (varnish, foil, white ink) on their own layers. Front-of-pack *concept* and *production-ready artwork* are recorded separately. |
+| Social, ads, platform images | For each placement: the first focal point within a second or two, the smallest readable text, the action, the crop and the platform's overlays. | One exported file per placement at the platform's size, checked with the safe-zone overlay and in a phone-size preview. Count planned vs. exported files. |
+| Slides, charts, screens and signage | One conclusion per slide title. Charts show units, the source, the sample and its period; claims match the numbers. Screens are read from the real distance for the real dwell time. | An editable deck in the requested app (or a PDF if that was asked), with speaker or loop order, timings and transitions if the brief mentions them; a source table for every figure. Financial and clinical claims need the client's approval before publishing. |
+| Books, reports, proposals, résumés | Content map, page numbers, spreads, footnotes, line length. | The real PDF with every page in order. **ATS résumés:** a text PDF (not an image) in a single reading order; copy-paste the text out of the PDF and check that the fields come out in order. Proposals: check the requested sections are all there. |
+| Email, product pages, responsive pages | Reflow at the real widths; on mobile the action comes first and is clearly a link or button. | Real HTML: links, alt text, unsubscribe and address; checked at narrow width, with images off and in dark mode. Product pages: images and claims match the actual product and supplied assets. |
+| Two or more languages | One data table with shared item IDs and prices for every language. | Both language files rendered and compared side by side; translations marked as drafts until a native speaker signs off. |
+
+#### 3. Delivery note additions
+
+Add to the delivery note: the deliverables list (or a summary: "6 of 6 files ready; 2 are previews pending print proof"), every open item with who needs to supply it, and anything marked *pending verification*.
 
 ---
 

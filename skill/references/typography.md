@@ -20,6 +20,7 @@ Read when choosing fonts, setting sizes, line height, or building a type hierarc
    - If you pair two, they must **contrast clearly** (e.g., serif + sans). Never mix two similar sans serifs.
 3. **Skip a weight**: Light with Bold, Regular with Bold/Black, Medium with Extra Bold. **Not Regular with Medium** — the difference is too small and reads as an error.
    - **Limit a design to 2 weights** (e.g., 400 + 700), 3 at most. If you use a third, it must be at least two steps from its neighbors too (e.g., 300 / 500 / 800 — not 400 / 600 / 700, where 600 and 700 are indistinguishable).
+   - **Judge weights by eye, at real size.** The numbers are a guide within one family. Across two families, "600" in one may look heavier than "700" in the other: compare the actual stroke thickness and make sure each level reads as a deliberate step.
    - Before delivering, list every `font-weight` value actually used. Remove any that sit only one step (100) from another weight in use.
 4. **Double the point size**: put real distance between headline and body. E.g., body 15, headline 30. For drama, go 3×, 4×, or more.
 5. **Align to one axis**: see `fundamentals.md` §1.5.
@@ -76,6 +77,16 @@ Read when choosing fonts, setting sizes, line height, or building a type hierarc
   - Always provide a fallback stack: `font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;`
   - Use real typographic characters: curly quotes (“ ” ‘ ’) and apostrophes, en dash (–) for ranges, em dash (—) for breaks, ellipsis (…), × for dimensions.
   - Use **tabular figures** for numbers in tables (`font-variant-numeric: tabular-nums`) so columns align.
+
+### 2.5b Line Breaks in Short Text
+
+Headlines, taglines, labels and contact lines are read as whole phrases, so where they break matters as much as their size.
+
+- **Break headlines by sense, by hand:** each line is a complete phrase ("Cold for 24 hours. / Hot for 12."), never "Cold for 24 / hours. Hot / for 12.". Never split a name, a claim or a number from its unit.
+- **Short facts never wrap:** phone numbers, prices, dates, times, web addresses, sizes ("1 serving · 10 g"). Keep each on one line (in HTML, `white-space: nowrap` or non-breaking spaces) and give it the room it needs.
+- **No one-word last line** in headlines, taglines and short paragraphs: re-break, adjust the measure, or rewrite.
+- **No automatic hyphenation** in headlines, names and product names.
+- **Check the breaks again** after every size change and in the fallback font: a fix elsewhere often moves them.
 
 ### 2.6 Recommended Typefaces
 

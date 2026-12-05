@@ -24,6 +24,18 @@ Keep the draft's structure unless you have a reason to change it, and name that 
 - A row that clearly belongs to another product or brief → don't make it; ask for the right content.
 - A reference that doesn't contain what the brief says it contains → say so and state what you used instead.
 
+**List every input and its status before the first artboard.** Purpose, audience, viewing time and place, channel, sizes, number of pieces and their order, file formats, required content and assets. Mark each one: *provided* · *sample is fine* · *to be supplied* · *to confirm* · *conflict*. Keep a note of where each required value came from. If the job is a reduced test or a first round (e.g., "the full brochure is 8 pages; this round is the cover and 2 pages"), write down both the full scope and this round's scope.
+
+**Check the facts against each other, the calendar and arithmetic.** This applies equally to sample content you write yourself.
+- **Dates and weekdays:** compute the weekday for every date (don't guess); check times, time zones and that sequences run in order (doors before start, deadline before event).
+- **Numbers:** totals add up; percentages vs. percentage points are not mixed; currency and units are stated and consistent (net weight, volume, servings).
+- **Derived figures** (savings, payback, growth): calculate them, and keep the formula, the inputs and the rounding rule in the working notes. A threshold counted in whole events takes the first whole number that reaches it: $2.90 ÷ ($0.38 − $0.06) = 9.06 → it pays back after **10** uses, not 9.
+- **Title vs. content:** if the brief names one thing and the content describes another (a "powder" label whose ingredients describe a cream), stop and ask, or design for the brief and flag it. Never resolve it silently.
+- **Unverifiable or unapproved values** (licences, regulatory text, clinical or financial claims) stay as visible placeholders, and the delivery note marks the piece *pending verification*.
+- Arithmetic that checks out is not proof that a claim is true: "the three contributions add up to the total" says nothing about whether each contribution is right.
+
+Check the facts before the type and the composition: a wrong date or price costs more than a weak layout.
+
 **Reference images (including competitors')** show the *structure* the client wants (e.g., a range overview, a gift scene, a credentials panel). Borrow that structure, never the look, wording or claims. Numbers in a competitor's image (years, users, awards) belong to the competitor; use only facts the client can verify.
 
 ## 2. Identify the relationship between items
@@ -38,6 +50,12 @@ Before deciding sizes and colors, name how the content items relate to each othe
 | **Sequential** | steps, timeline, agenda, before/after | a clear path: numbered, left-to-right or top-to-bottom | one color carried along the path; vary value to show progress if useful |
 | **Comparative** | A vs. B, plans side by side, old vs. new | aligned columns so the same attributes line up | color only on the differences that matter |
 | **Umbrella + items** | a campaign title over several offers | title as the frame, items as the body | the frame must not outweigh the items together |
+| **Causal** | problem → solution, cause → effect, input → result | a relation diagram: arrows or connected blocks that show what leads to what | the result carries the strongest color |
+| **Quantities compared** | figures, before/after numbers, shares | a chart on a **common baseline** (bars from one axis, aligned numbers), never separate cards that make the reader compare by eye | color only on the figure that carries the point |
+
+**Choose the form from the relationship, not from habit.** Steps get a path, comparisons get a common baseline, causes get a relation diagram, and only parallel items get equal columns. A row of three or four equal columns under a big title is the most overused layout in AI-made decks and posts: it shows that items exist, not how they relate. If the relationship is not "equals", don't use it.
+
+**Try three thumbnails for creative-led work.** Before committing on a poster, cover, campaign image or a slide that tells a story, sketch three small grayscale compositions from different starting points (the product's or brand's shape, the structure of the content, a scene from the reader's life). Pick by: is the primary message seen first, do the required assets fit, is it specific to this brief, does it still read as a thumbnail. Function-first jobs (an ATS résumé, a brand template that already exists) skip this and use the restrained structure the job needs.
 
 **Never promote one of several equals by accident** — through a bigger image, a darker background, a unique color, or simply by being placed in a heavier area of the page. If the client wants one featured, they will say so; if unsure, ask.
 
@@ -72,6 +90,9 @@ In fixed formats, prefer **one ground color for the whole page** and put color i
 - Mixing levels: a price and a feature list at the same visual weight.
 - Copying text without reading its structure: losing the draft's grouping or order.
 - Treating every brand color as something that must appear in large areas.
+- Taking dates, totals and derived figures on trust, including your own sample content.
+- Using equal columns for content that is a sequence, a cause or a comparison.
+- Shrinking must-read secondary information (price, time slot, address, sample size, the next step) to footnote size because it isn't the headline.
 
 ## 6. The content map (write this before layout)
 

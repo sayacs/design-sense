@@ -6,7 +6,24 @@ Read before starting and again before delivering. Every item here has been obser
 
 > These are the "rushed" mistakes AI models make most often. Read this before starting, and check against it again when finished.
 
+**Execution** (the most frequent first-draft faults in a test of 100 real client briefs)
+- ❌ Content set too small for the canvas: a top-heavy page, an empty band between heading and list, a menu filling half the page.
+- ❌ A headline or page sized by eye that runs past the edge or off the page, often right after a "fix" that enlarged it.
+- ❌ Decorative shapes (arcs, rings, outlines, big numerals, SVG lines) running through text, or covering the idea itself.
+- ❌ Text half on and half off a colored shape.
+- ❌ A shared style rule silently overriding a decoration's position.
+- ❌ Headlines broken mid-phrase; phone numbers, prices and web addresses wrapped; one-word last lines; hyphenated product names.
+- ❌ An idea named in the plan but missing or hidden in the render.
+- ❌ Fixing one spot without re-rendering and re-checking the rest.
+
+**Facts & deliverables**
+- ❌ A date whose weekday is wrong, totals that don't add up, a payback or saving rounded the wrong way — including in sample content the AI wrote itself.
+- ❌ A conflict between the brief and the content (product type, size, count) resolved silently instead of flagged.
+- ❌ A contact sheet delivered in place of separate files; a PNG where the brief needed an editable deck, a text PDF or print artwork; a preview called ready.
+
 **Analysis & structure**
+- ❌ A big title over three or four equal columns used for steps, causes or comparisons.
+- ❌ Must-read secondary info (price, time slot, address, sample size, next step) squeezed into a footer.
 - ❌ Designing for the wrong format (a banded, web-style layout for a fixed A4 page; an email when the user's draft was a page).
 - ❌ The campaign name or a header band as the heaviest area while the offers are the real message.
 - ❌ One of several equal items looking more important by accident (bigger image, darker panel, unique color, heavier position).

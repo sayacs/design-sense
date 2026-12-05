@@ -58,6 +58,26 @@ Parallel items rarely have the same amount of content: one offer has two gifts, 
 - **Uneven remaining space goes to the bottom of the unit**, not between sections.
 - Align the key figure itself (the price numerals) across units, even when one unit has an extra label such as "Now only" above it.
 
+### 6.2e Fill the Canvas, and Measure Before You Commit
+
+On a fixed canvas (post, poster, flyer, page, slide, label, card) the most common first-draft fault is not too much content but too little: type set too small, a top-heavy page, an empty band between groups. The next most common is the opposite: a headline or page sized by eye that runs past the edge. (In a test of 100 real client briefs, 37 of about 106 first-draft faults were dead space and 11 were overflow or text against the edge.)
+
+- **Size from the canvas, not from habit.** Start with the primary element at a size that uses the space (a headline across most of the content width, a key number readable from the stated viewing distance), then size the rest from it.
+- **Measure, then decide.** After rendering, read the real sizes (in HTML, `getBoundingClientRect()`; in design software, the object's bounds): does the longest headline line fit inside the margins, and does the content end where it should?
+- **Full-page documents** (résumés, letters, menus, newsletters, text-heavy flyers): the content should end close to the bottom margin. Past the page = overflow: cut or tighten spacing first, shrink type last and never below the medium's minimum. Ending well short (roughly the last fifth of the page empty) = too sparse: enlarge type and spacing, or add the content the brief asked for. Never invent filler.
+- **Large empty space is fine only on purpose.** Space with a shape and a job (it frames the focal point) is design; a gap that is just where the content ran out is dead space. Give it to the primary element (make it bigger) or close it up.
+- **Where spare space goes:** to the primary element first, then between groups (never inside them), then the bottom margin. Spread evenly, it makes everything float.
+- **Pin the ends.** Build fixed pages as a vertical stack with the footer pushed to the bottom (in CSS: a flex column, `margin-top: auto` on the footer), so leftover space lands in one chosen place instead of at the bottom by accident.
+- **Re-lay out for every ratio.** A 1:1 layout stretched into 9:16 leaves a hole; move and resize the blocks for each format.
+- **Every fix is a new draft.** Changing one size, line or block moves everything after it. Re-render and re-check the whole canvas after each fix, not just the spot you changed: enlarging a headline to fill space is the most common way to create a new overflow.
+
+### 6.2f Decoration Below, Idea Visible
+
+- **Decoration never crosses text.** Shapes, rules, rings, arcs, big background numerals and illustrations sit on a layer below the content (in CSS: the decoration at a lower `z-index`, the content `position: relative` above it) and are placed so no part of them runs through a word. Outline-only shapes and SVG lines are the usual offenders, and are easy for automated checks to miss: look at the render.
+- **Text never straddles the edge of a shape.** A word half on a colored shape and half off it loses contrast on one side. Keep the text fully on or fully off.
+- **Re-check positions after any shared style change.** A general rule (e.g., "every child is `position: relative`") can silently override a decoration's absolute position and drop it into the text flow.
+- **The idea must be visible in the result.** If the plan says "a lit window under the title" or "a heartbeat line through the numbers", confirm in the render that it is there, uncovered, and large enough to read at real size. A planned idea that ends up hidden counts as no idea.
+
 ### 6.3 Images & Graphics
 
 - Preserve aspect ratio; **never stretch or squash images**. Crop (`object-fit: cover`) instead.

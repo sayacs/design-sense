@@ -1,6 +1,23 @@
 # Changelog
 
 ## Unreleased
+- From an independent review of the 100-brief test (an external model scored all 223 images; design average 82/100, weakest: creative specificity 6.9/10; text problems in 47.5% of images):
+  - `content-analysis.md` §1: list every input with its status; check facts against each other, the calendar and arithmetic (weekdays, totals, units, derived figures with the formula and rounding), including self-written sample content; stop at brief/content conflicts; mark unverifiable values *pending verification*. (Caught in the review: two wrong weekdays, a payback rounded down, a label that drifted from the brief's product.)
+  - `content-analysis.md` §2: causal and quantity relationships; choose the form from the relationship (path, common baseline, relation diagram; equal columns only for equals); three thumbnails for creative-led work.
+  - New `references/deliverables.md`: deliverables list (expected vs. produced, ready / preview / missing, open items) and what counts as proof per kind of work (print, packaging, social, slides and screens, documents and ATS résumés, email and product pages, languages).
+  - `SKILL.md`: fact check in §1; workflow steps 1, 2 and 6; new MUST rules (facts recalculated, must-read secondary info readable at real size), new NEVER rules (equal columns by default, contact sheet counted as files), checklist and delivery-note items. Weight rule judged by eye across families (`typography.md` §2.1).
+  - `anti-patterns.md`: new "Facts & deliverables" group; two analysis items.
+  - `scripts/audit.js`: `--safe` and `--keepout` reserved zones; contrast sampled from what is actually painted behind the text (text over images or gradients listed for a manual check); fonts that did not load; failed file loads; exit codes (0 / 1 hard faults / 2 could not run). New `scripts/selftest.js` and `scripts/fixtures/` (9 planted faults, all caught).
+  - `tools/html-pdf.md`: one file per deliverable; text PDFs checked by extracting the text.
+  - Synced into `prompt/FULL.md` (new Section 10: Deliverables).
+- From a test of 100 real client briefs (first drafts: dead space 37 faults, collisions 21, overflow and bad line breaks 22, out of about 106):
+  - `layout-spacing.md` §6.2e: fill the canvas and measure before committing (size from the canvas, full pages end near the bottom margin, where spare space goes, pin the ends, re-lay out per ratio, every fix is a new draft); §6.2f: decoration below the text, no text straddling a shape, re-check positions after shared style changes, the idea must be visible.
+  - `typography.md` §2.5b: line breaks in short text (break by sense, short facts never wrap, no one-word last lines, no hyphenated names).
+  - `anti-patterns.md`: new "Execution" group listing these faults first.
+  - `SKILL.md`: workflow steps 6, 9 and 10 (look for the frequent faults first; re-render after every fix), three new MUST rules, one new NEVER rule, three checklist items.
+  - `scripts/audit.js`: `--canvas=<selector>` for one artboard; new checks for text outside the canvas or near its edge, clipped text, text over text, shapes or images covering text, outlines and SVG lines crossing text, text half on a shape, and canvas fill (empty top/bottom space, largest empty band); a `warnings` summary; `data-audit-ignore` and `data-media` attributes.
+  - `tools/html-pdf.md`: fixed pages as a flex stack, a decoration layer that shared rules can't override, `nowrap` for short facts; new audit options and limits.
+  - All of the above synced into `prompt/FULL.md`.
 - `tools/html-pdf.md`: how to run `audit.js` when Playwright is not installed globally (`NODE_PATH`).
 - `layout-spacing.md` §6.2d: equal units with unequal content (same sections, aligned across units, empty slots stay empty); §6.3: white-background product photos on tinted panels.
 - `typography.md` §3.3: choose and name the type scale before layout; list every size before delivery.
